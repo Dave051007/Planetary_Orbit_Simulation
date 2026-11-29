@@ -5,6 +5,8 @@
 package com.mycompany.planetary_orbit_simulation.Controllers;
 
 import com.mycompany.planetary_orbit_simulation.Data_Model.Planet;
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.XYChart;
 
 
 /**
@@ -12,6 +14,11 @@ import com.mycompany.planetary_orbit_simulation.Data_Model.Planet;
  * @author Admin
  */
 public class Graph {
+    private LineChart<Number, Number> velocityGraph;
+    private LineChart<Number, Number> accelerationGraph;
+
+    private XYChart.Series<Number, Number> velocitySeries;
+    private XYChart.Series<Number, Number> accelerationSeries;
     
     public void updateVelocityGraph(Planet planet) {
         
