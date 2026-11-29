@@ -8,6 +8,8 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.Pane;
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.XYChart;
 
 /**
  * 
@@ -53,7 +55,16 @@ public class UIController {
     @FXML private Button minBtn;
     @FXML private Button plusBtn;
     
+    // Graphs
+    @FXML private LineChart<Number, Number> accelerationGraph;
+    @FXML private LineChart<Number, Number> velocityGraph;
+    
+    private XYChart.Series<Number, Number> velocitySeries = new XYChart.Series<>();
+    private XYChart.Series<Number, Number> accelerationSeries = new XYChart.Series<>();
+    
+    // Controllers
     private AnimationController animationController;
+    private Graph graph;
 
     public void initialize() {
         animationController = new AnimationController(animationAreaPane);
@@ -72,7 +83,7 @@ public class UIController {
         
         speedSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             animationController.setAnimationSpeed((double) newValue);
-        }); 
+        });
         
         minBtn.setOnAction(e -> {
             if (zoomSlider.getValue() > zoomSlider.getMin()) {
@@ -206,5 +217,10 @@ public class UIController {
         pauseBtn.setDisable(true);
         startBtn.setDisable(false);
         resetBtn.setDisable(true);
+    }
+    
+    @FXML
+    void displayCustomPlanetSettings(ActionEvent event) {
+        // change right side to customization panel
     }
 }

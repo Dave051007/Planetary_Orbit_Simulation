@@ -93,36 +93,37 @@
                   <VBox spacing="5.0">
                      <children>
                         <LineChart fx:id="velocityGraph" prefHeight="183.0" prefWidth="201.0">
-                          <xAxis>
-                            <CategoryAxis label="Time (s)" side="BOTTOM" tickLabelsVisible="false">
-                                 <tickLabelFont>
-                                    <Font size="1.0" />
-                                 </tickLabelFont>
-                              </CategoryAxis>
-                          </xAxis>
-                          <yAxis>
-                            <NumberAxis label="Velocity (m/s)" side="LEFT" tickLabelsVisible="false">
-                                 <tickLabelFont>
-                                    <Font size="1.0" />
-                                 </tickLabelFont>
-                              </NumberAxis>
-                          </yAxis>
+                            <xAxis>
+                                <NumberAxis label="Time (s)" side="BOTTOM" tickLabelsVisible="false">
+                                    <tickLabelFont>
+                                        <Font size="1.0" />
+                                    </tickLabelFont>
+                                </NumberAxis>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Velocity (m/s)" side="LEFT" tickLabelsVisible="false">
+                                    <tickLabelFont>
+                                        <Font size="1.0" />
+                                    </tickLabelFont>
+                                </NumberAxis>
+                            </yAxis>
                         </LineChart>
+
                         <LineChart fx:id="accelerationGraph" prefHeight="176.0" prefWidth="201.0">
-                          <xAxis>
-                            <CategoryAxis label="Time (s)" side="BOTTOM" tickLabelsVisible="false">
-                                 <tickLabelFont>
-                                    <Font size="1.0" />
-                                 </tickLabelFont>
-                              </CategoryAxis>
-                          </xAxis>
-                          <yAxis>
-                            <NumberAxis label="Acceleration (m/s²)" side="LEFT" tickLabelsVisible="false">
-                                 <tickLabelFont>
-                                    <Font size="1.0" />
-                                 </tickLabelFont>
-                              </NumberAxis>
-                          </yAxis>
+                            <xAxis>
+                                <NumberAxis label="Time (s)" side="BOTTOM" tickLabelsVisible="false">
+                                    <tickLabelFont>
+                                        <Font size="1.0" />
+                                    </tickLabelFont>
+                                </NumberAxis>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Acceleration (m/s²)" side="LEFT" tickLabelsVisible="false">
+                                    <tickLabelFont>
+                                        <Font size="1.0" />
+                                    </tickLabelFont>
+                                </NumberAxis>
+                            </yAxis>
                         </LineChart>
                      </children>
                   </VBox>
