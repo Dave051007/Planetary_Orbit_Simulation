@@ -155,4 +155,20 @@ public class Physics {
             planet.setVelocity(newVx, newVy);
         }
     }
+    
+     /**
+     * Assigns all the planet's an initial speed and acceleration
+     */
+    public void initializePlanetsPhysics(SolarSystem solarSystem) {
+        for (Planet planet : solarSystem.getPlanets()) {
+            double orbitalRadius = Math.hypot(
+                    planet.getX() - solarSystem.getSun().getSunX(),
+                    planet.getY() - solarSystem.getSun().getSunY()
+            );
+
+            calculateInitialVelocity(planet, orbitalRadius);
+        }
+
+        calculateAccelerations(solarSystem);
+    }
 }
