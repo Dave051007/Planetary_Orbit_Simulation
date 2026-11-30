@@ -39,10 +39,31 @@ public class Graph {
     }
     
     public void updateGraphs(Planet planet, double dt) {
-       
+        elapsedTime += dt;
+
+        if (elapsedTime >= orbitalPeriod) {     // reset graph after one full revolution
+            elapsedTime = elapsedTime - orbitalPeriod;      // keep track of time even when graph is disabled   
+            velocitySeries.getData().clear();
+            accelerationSeries.getData().clear();
+        }
+
+        double vx = planet.getVx();
+        double vy = planet.getVy();
+
+        double velocity = Math.hypot(vx, vy);
+
+        double ax = planet.getAx();
+        double ay = planet.getAy();
+
+        double acceleration = Math.hypot(ax, ay);
+
+        velocitySeries.getData().add(new XYChart.Data<>(elapsedTime, velocity));
+        accelerationSeries.getData().add(new XYChart.Data<>(elapsedTime, acceleration));
     }
     
     public void resetGraph() {
-       
+        accelerationSeries.getData().clear();
+        velocitySeries.getData().clear();
+        elapsedTime = 0;
     }
 }
