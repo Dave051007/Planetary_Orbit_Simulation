@@ -19,6 +19,16 @@ public class Graph {
 
     private XYChart.Series<Number, Number> velocitySeries;
     private XYChart.Series<Number, Number> accelerationSeries;
+
+    public Graph(LineChart<Number, Number> velocityGraph, LineChart<Number, Number> accelerationGraph, XYChart.Series<Number, Number> velocitySeries, XYChart.Series<Number, Number> accelerationSeries) {
+        this.velocityGraph = velocityGraph;
+        this.accelerationGraph = accelerationGraph;
+        this.velocitySeries = velocitySeries;
+        this.accelerationSeries = accelerationSeries;
+        
+        this.velocityGraph.getData().add(velocitySeries);
+        this.accelerationGraph.getData().add(accelerationSeries);
+    }
     
     public void updateVelocityGraph(Planet planet) {
         
