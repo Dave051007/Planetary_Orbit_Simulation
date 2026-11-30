@@ -19,27 +19,23 @@ public class Graph {
 
     private XYChart.Series<Number, Number> velocitySeries;
     private XYChart.Series<Number, Number> accelerationSeries;
+    
+    private double elapsedTime = 0;
+    private double orbitalPeriod;
 
-    public Graph(LineChart<Number, Number> velocityGraph, LineChart<Number, Number> accelerationGraph, XYChart.Series<Number, Number> velocitySeries, XYChart.Series<Number, Number> accelerationSeries) {
+    public Graph(LineChart<Number, Number> velocityGraph, LineChart<Number, Number> accelerationGraph, double orbitalPeriod) {
         this.velocityGraph = velocityGraph;
         this.accelerationGraph = accelerationGraph;
-        this.velocitySeries = velocitySeries;
-        this.accelerationSeries = accelerationSeries;
+        this.orbitalPeriod = orbitalPeriod;
         
-        this.velocityGraph.getData().add(velocitySeries);
-        this.accelerationGraph.getData().add(accelerationSeries);
+
     }
     
-    public void updateVelocityGraph(Planet planet) {
-        
+    public void updateGraphs(Planet planet, double dt) {
+       
     }
     
-    public void updateAccelerationGraph(Planet planet) {
-        
-    }
-    
-    public void updateGraphs (Planet planet) {
-        updateVelocityGraph(planet);
-        updateAccelerationGraph(planet);
+    public void resetGraph() {
+       
     }
 }
