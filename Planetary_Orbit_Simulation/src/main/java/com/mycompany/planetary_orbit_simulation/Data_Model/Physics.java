@@ -12,6 +12,30 @@ public class Physics {
     private final double GRAVITATIONAL_CONSTANT = 6.6743e-11;
     
     /**
+     * Calculates the orbital period (the time it takes for a planet to make a 
+     * full revolution around the sun)
+     * @param planet the planet that revolves around the sun
+     * @return orbital period in seconds
+     */
+    public double calculateOrbitalPeriod(Planet planet) {
+        double x = planet.getX();
+        double y = planet.getY();
+        
+        Sun sun = planet.getSun();
+        double sunMass = sun.getMass();
+        double planetMass = planet.getMass();
+        
+        double denom = GRAVITATIONAL_CONSTANT * (sunMass + planetMass);
+        double twoPi = Math.PI * 2;
+        double orbitalRadius = Math.hypot(x, y);
+        
+        double orbitalPeriod = twoPi * Math.sqrt(orbitalRadius * orbitalRadius * orbitalRadius / 
+                denom);
+        
+        return orbitalPeriod;
+    }
+    
+    /**
      * Calculates the orbital acceleration of a planet based on the planet's parameters
      */
     public void calculateAccelerations(SolarSystem solarSystem) {
