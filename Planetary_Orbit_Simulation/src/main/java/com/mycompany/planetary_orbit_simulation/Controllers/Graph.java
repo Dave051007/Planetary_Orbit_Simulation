@@ -28,7 +28,14 @@ public class Graph {
         this.accelerationGraph = accelerationGraph;
         this.orbitalPeriod = orbitalPeriod;
         
-
+        velocitySeries = new XYChart.Series<>();
+        accelerationSeries = new XYChart.Series<>();
+        
+        velocityGraph.getData().clear();
+        accelerationGraph.getData().clear();
+        
+        velocityGraph.getData().add(velocitySeries);
+        accelerationGraph.getData().add(accelerationSeries);
     }
     
     public void updateGraphs(Planet planet, double dt) {
