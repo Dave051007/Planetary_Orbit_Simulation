@@ -38,13 +38,17 @@ public class Graph {
         accelerationGraph.getData().add(accelerationSeries);
     }
     
+    /**
+     * Change graphs data according to time
+     * @param planet planet with velocity and acceleration data
+     * @param dt elapsed time
+     */
     public void updateGraphs(Planet planet, double dt) {
         elapsedTime += dt;
 
         if (elapsedTime >= orbitalPeriod) {     // reset graph after one full revolution
             elapsedTime = elapsedTime - orbitalPeriod;      // keep track of time even when graph is disabled   
-            velocitySeries.getData().clear();
-            accelerationSeries.getData().clear();
+            resetGraph();
         }
 
         double vx = planet.getVx();
@@ -61,6 +65,9 @@ public class Graph {
         accelerationSeries.getData().add(new XYChart.Data<>(elapsedTime, acceleration));
     }
     
+    /**
+     * Clears acceleration and velocity graph data
+     */
     public void resetGraph() {
         accelerationSeries.getData().clear();
         velocitySeries.getData().clear();
