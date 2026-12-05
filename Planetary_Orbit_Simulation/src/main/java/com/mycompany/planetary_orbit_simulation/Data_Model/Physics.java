@@ -1,5 +1,7 @@
 package com.mycompany.planetary_orbit_simulation.Data_Model;
 
+import javafx.scene.chart.XYChart;
+
 public class Physics {
     private final double GRAVITATIONAL_CONSTANT = 6.6743e-11;
 
@@ -159,7 +161,7 @@ public class Physics {
      */
     public void initializePlanetsPhysics(SolarSystem solarSystem) {
         for (Planet planet : solarSystem.getPlanets()) {
-            // Sun is at the origin (0, 0)
+            
             double orbitalRadius = Math.hypot(
                     planet.getX(),
                     planet.getY()
@@ -169,5 +171,68 @@ public class Physics {
         }
 
         calculateAccelerations(solarSystem);
+    }
+    
+    
+    
+    /**
+     * Calculates the planet's velocity throughout one complete orbital period.
+     * @param planet the planet being simulated
+     * @param orbitalPeriod the time required for one complete orbit (seconds)
+     * @return an XY series containing time (x) and velocity (y) in km/h
+     */
+    public XYChart.Series<Number, Number> calculateVelocityTimeSeries(Planet planet, double orbitalPeriod) {
+        XYChart.Series<Number, Number> series = new XYChart.Series<>();
+
+        if (orbitalPeriod <= 0) {
+            return series;
+        }
+
+        double x = planet.getX();
+        double y = planet.getY();
+
+        double vx = planet.getVx();
+        double vy = planet.getVy();
+
+        double sunMass = planet.getSun().getMass();
+
+        // Divide the orbital period into 1000 steps
+        int numberOfSteps = 1000;
+        double dt = orbitalPeriod / numberOfSteps;
+
+        // Initial acceleration
+        double distance = Math.hypot(x, y);
+
+        double ax = -GRAVITATIONAL_CONSTANT * sunMass * x / Math.pow(distance, 3);
+        double ay = -GRAVITATIONAL_CONSTANT * sunMass * y / Math.pow(distance, 3);
+
+        series.getData().add(new XYChart.Data<>(0, Math.hypot(vx, vy) * 3.6));
+
+        // add data per time step
+        for (int i = 1; i <= numberOfSteps; i++) {
+            double newX = x + vx * dt + 0.5 * ax * dt * dt;
+            double newY = y + vy * dt + 0.5 * ay * dt * dt;
+
+            double newDistance = Math.hypot(newX, newY);
+
+            double newAx = -GRAVITATIONAL_CONSTANT * sunMass * newX / Math.pow(newDistance, 3);
+            double newAy = -GRAVITATIONAL_CONSTANT * sunMass * newY / Math.pow(newDistance, 3);
+
+            vx += 0.5 * (ax + newAx) * dt;
+            vy += 0.5 * (ay + newAy) * dt;
+
+            x = newX;
+            y = newY;
+            ax = newAx;
+            ay = newAy;
+
+            double speed = Math.hypot(vx, vy) * 3.6;
+            
+            double time = i * dt;
+
+            series.getData().add(new XYChart.Data<>(time, speed));
+        }
+
+        return series;
     }
 }
