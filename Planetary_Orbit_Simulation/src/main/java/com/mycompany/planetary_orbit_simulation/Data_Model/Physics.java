@@ -195,12 +195,10 @@ public class Physics {
         double vy = planet.getVy();
 
         double sunMass = planet.getSun().getMass();
+        
+        // 1h
+        double dt = 3600;
 
-        // Divide the orbital period into 1000 steps
-        int numberOfSteps = 1000;
-        double dt = orbitalPeriod / numberOfSteps;
-
-        // Initial acceleration
         double distance = Math.hypot(x, y);
 
         double ax = -GRAVITATIONAL_CONSTANT * sunMass * x / Math.pow(distance, 3);
@@ -208,8 +206,8 @@ public class Physics {
 
         series.getData().add(new XYChart.Data<>(0, Math.hypot(vx, vy) * 3.6));
 
-        // add data per time step
-        for (int i = 1; i <= numberOfSteps; i++) {
+        // add data per hour
+        for (int i = 1; i * dt <= orbitalPeriod; i++) {
             double newX = x + vx * dt + 0.5 * ax * dt * dt;
             double newY = y + vy * dt + 0.5 * ay * dt * dt;
 
@@ -228,9 +226,7 @@ public class Physics {
 
             double speed = Math.hypot(vx, vy) * 3.6;
             
-            double time = i * dt;
-
-            series.getData().add(new XYChart.Data<>(time, speed));
+            series.getData().add(new XYChart.Data<>(i, speed));
         }
 
         return series;
