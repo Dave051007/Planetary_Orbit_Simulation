@@ -34,14 +34,28 @@ public class Graph {
         velocityGraph.getData().clear();
     }
     
-//    /**
-//     * Shows the 
-//     */
-//    public void displayGraph() {
-//        velocityGraph.getData().clear();
-//        accelerationGraph.getData().clear();
-//
-//        velocityGraph.getData().add(velocitySeries);
-//        accelerationGraph.getData().add(accelerationSeries);
-//    }
+  /**
+     * Displays the selected planet's velocity and acceleration
+     * throughout one complete orbital period.
+     * @param planet the selected planet
+     * @param orbitalPeriod the planet's orbital period in seconds
+     */
+    public void displayGraph(Planet planet, double orbitalPeriod) {
+        XYChart.Series<Number, Number> velocitySeries = physics.
+                calculateVelocityTimeSeries(planet, orbitalPeriod
+            );
+
+        XYChart.Series<Number, Number> accelerationSeries = physics.
+                calculateAccelerationTimeSeries(planet, orbitalPeriod
+            );
+
+        // Set graph titles
+        velocitySeries.setName(planet.getName());
+        accelerationSeries.setName(planet.getName());
+
+        resetGraph();
+        
+        velocityGraph.getData().add(velocitySeries);
+        accelerationGraph.getData().add(accelerationSeries);
+    }
 }
