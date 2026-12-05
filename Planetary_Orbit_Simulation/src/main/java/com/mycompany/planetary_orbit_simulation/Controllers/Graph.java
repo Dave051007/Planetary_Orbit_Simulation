@@ -19,7 +19,12 @@ public class Graph {
     private LineChart<Number, Number> accelerationGraph;
 
     private Physics physics;
-
+    
+    public Graph(LineChart<Number, Number> velocityGraph, LineChart<Number, Number> accelerationGraph, Physics physics) {
+        this.velocityGraph = velocityGraph;
+        this.accelerationGraph = accelerationGraph;
+        this.physics = physics;
+    }
 
 //    public Graph(LineChart<Number, Number> velocityGraph, LineChart<Number, Number> accelerationGraph, double orbitalPeriod) {
 //        this.velocityGraph = velocityGraph;
