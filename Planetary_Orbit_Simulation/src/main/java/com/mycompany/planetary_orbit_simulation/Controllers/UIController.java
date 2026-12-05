@@ -10,6 +10,9 @@ import javafx.scene.control.Slider;
 import javafx.scene.layout.Pane;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.chart.NumberAxis;
+import com.mycompany.planetary_orbit_simulation.Data_Model.Planet;
+import com.mycompany.planetary_orbit_simulation.Data_Model.Physics;
 
 /**
  * 
@@ -59,12 +62,10 @@ public class UIController {
     @FXML private LineChart<Number, Number> accelerationGraph;
     @FXML private LineChart<Number, Number> velocityGraph;
     
-    private XYChart.Series<Number, Number> velocitySeries = new XYChart.Series<>();
-    private XYChart.Series<Number, Number> accelerationSeries = new XYChart.Series<>();
-    
     // Controllers
     private AnimationController animationController;
     private Graph graph;
+    private Physics physics;
 
     public void initialize() {
         animationController = new AnimationController(animationAreaPane);
@@ -84,6 +85,25 @@ public class UIController {
         speedSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             animationController.setAnimationSpeed((double) newValue);
         });
+        
+        // Graph
+        physics = new Physics();
+        
+        graph = new Graph(
+                velocityGraph,
+                accelerationGraph,
+                physics
+        );
+        
+        SolarSystem solarSystem = animationController.getSolarSystem();
+        
+        for (Planet planet : solarSystem.getPlanets()) {
+            double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
+            
+            planet.getShape().setOnMouseClicked(event -> {
+                graph.displayGraph(planet, orbitalPeriod);
+            });
+        }   
         
         minBtn.setOnAction(e -> {
             if (zoomSlider.getValue() > zoomSlider.getMin()) {
