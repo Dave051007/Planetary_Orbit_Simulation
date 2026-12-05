@@ -235,4 +235,65 @@ public class Physics {
 
         return series;
     }
+    
+    /**
+     * Calculates the planet's acceleration throughout one complete orbital period.
+     * @param planet the planet being simulated
+     * @param orbitalPeriod the time required for one complete orbit (seconds)
+     * @return an XY series containing time (x) and acceleration (y) in km/h^2
+     */
+    public XYChart.Series<Number, Number> calculateAccelerationTimeSeries(Planet planet, double orbitalPeriod) {
+        XYChart.Series<Number, Number> series =new XYChart.Series<>();
+
+        if (orbitalPeriod <= 0) {
+            return series;
+        }
+
+        double x = planet.getX();
+        double y = planet.getY();
+
+        double vx = planet.getVx();
+        double vy = planet.getVy();
+
+        double sunMass = planet.getSun().getMass();
+
+        int numberOfSteps = 1000;
+        double dt = orbitalPeriod / numberOfSteps;
+
+        double distance = Math.hypot(x, y);
+
+        double ax = -GRAVITATIONAL_CONSTANT * sunMass * x / Math.pow(distance, 3);
+        double ay = -GRAVITATIONAL_CONSTANT * sunMass * y / Math.pow(distance, 3);
+
+        // add data in km/h^2
+        series.getData().add(new XYChart.Data<>(0, Math.hypot(ax, ay) * 12960));
+
+        // get data for each time step in orbital period
+        for (int i = 1; i <= numberOfSteps; i++) {
+            double newX = x + vx * dt + 0.5 * ax * dt * dt;
+            double newY = y + vy * dt + 0.5 * ay * dt * dt;
+
+            double newDistance = Math.hypot(newX, newY);
+
+            double newAx = -GRAVITATIONAL_CONSTANT * sunMass * newX / Math.pow(newDistance, 3);
+
+            double newAy = -GRAVITATIONAL_CONSTANT * sunMass * newY / Math.pow(newDistance, 3);
+
+            vx += 0.5 * (ax + newAx) * dt;
+            vy += 0.5 * (ay + newAy) * dt;
+
+            x = newX;
+            y = newY;
+            ax = newAx;
+            ay = newAy;
+
+            double acceleration = Math.hypot(ax, ay) * 12960;
+
+            double time = i * dt;
+
+            series.getData().add(new XYChart.Data<>(time, acceleration));
+        }
+
+        return series;
+    }
 }
