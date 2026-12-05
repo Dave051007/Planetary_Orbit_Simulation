@@ -179,7 +179,7 @@ public class Physics {
      * Calculates the planet's velocity throughout one complete orbital period.
      * @param planet the planet being simulated
      * @param orbitalPeriod the time required for one complete orbit (seconds)
-     * @return an XY series containing time (x) and velocity (y) in km/h
+     * @return an XY series containing time(h) (x) and velocity (y) in km/h
      */
     public XYChart.Series<Number, Number> calculateVelocityTimeSeries(Planet planet, double orbitalPeriod) {
         XYChart.Series<Number, Number> series = new XYChart.Series<>();
@@ -236,7 +236,7 @@ public class Physics {
      * Calculates the planet's acceleration throughout one complete orbital period.
      * @param planet the planet being simulated
      * @param orbitalPeriod the time required for one complete orbit (seconds)
-     * @return an XY series containing time (x) and acceleration (y) in km/h^2
+     * @return an XY series containing time(h)(x) and acceleration (y) in km/h^2
      */
     public XYChart.Series<Number, Number> calculateAccelerationTimeSeries(Planet planet, double orbitalPeriod) {
         XYChart.Series<Number, Number> series =new XYChart.Series<>();
@@ -252,20 +252,20 @@ public class Physics {
         double vy = planet.getVy();
 
         double sunMass = planet.getSun().getMass();
-
-        int numberOfSteps = 1000;
-        double dt = orbitalPeriod / numberOfSteps;
+        
+        // 1hr
+        double dt = 3600;
 
         double distance = Math.hypot(x, y);
 
         double ax = -GRAVITATIONAL_CONSTANT * sunMass * x / Math.pow(distance, 3);
         double ay = -GRAVITATIONAL_CONSTANT * sunMass * y / Math.pow(distance, 3);
 
-        // add data in km/h^2
+        // add data in km/h^2 -> by multiplying 12960
         series.getData().add(new XYChart.Data<>(0, Math.hypot(ax, ay) * 12960));
 
-        // get data for each time step in orbital period
-        for (int i = 1; i <= numberOfSteps; i++) {
+        // get acceleratoin for each hour of orbital period
+        for (int i = 1; i * dt <= orbitalPeriod; i++) {
             double newX = x + vx * dt + 0.5 * ax * dt * dt;
             double newY = y + vy * dt + 0.5 * ay * dt * dt;
 
@@ -285,9 +285,7 @@ public class Physics {
 
             double acceleration = Math.hypot(ax, ay) * 12960;
 
-            double time = i * dt;
-
-            series.getData().add(new XYChart.Data<>(time, acceleration));
+            series.getData().add(new XYChart.Data<>(i, acceleration));
         }
 
         return series;
