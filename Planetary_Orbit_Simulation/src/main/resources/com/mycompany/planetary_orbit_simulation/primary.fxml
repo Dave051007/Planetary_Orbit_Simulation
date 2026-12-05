@@ -91,16 +91,16 @@
                <content>
                   <VBox spacing="5.0">
                      <children>
-                        <LineChart fx:id="velocityGraph" animated="false" createSymbols="false" prefHeight="183.0" prefWidth="201.0">
+                        <LineChart fx:id="velocityGraph" animated="false" createSymbols="false" horizontalGridLinesVisible="false" prefHeight="183.0" prefWidth="201.0" verticalGridLinesVisible="false">
                             <xAxis>
-                                <NumberAxis animated="false" label="Time (s)" side="BOTTOM" tickLabelsVisible="false">
+                                <NumberAxis animated="false" label="Time (h)" side="BOTTOM" tickLabelsVisible="false">
                                     <tickLabelFont>
                                         <Font size="1.0" />
                                     </tickLabelFont>
                                 </NumberAxis>
                             </xAxis>
                             <yAxis>
-                                <NumberAxis animated="false" autoRanging="false" label="Velocity (m/s)" lowerBound="20000.0" side="LEFT" tickLabelsVisible="false" upperBound="40000.0">
+                                <NumberAxis animated="false" autoRanging="false" label="Velocity (km/h)" lowerBound="10000.0" side="LEFT" tickLabelsVisible="false" tickLength="0.0" upperBound="200000.0">
                                     <tickLabelFont>
                                         <Font size="1.0" />
                                     </tickLabelFont>
@@ -108,16 +108,16 @@
                             </yAxis>
                         </LineChart>
 
-                        <LineChart fx:id="accelerationGraph" createSymbols="false" prefHeight="176.0" prefWidth="201.0">
+                        <LineChart fx:id="accelerationGraph" createSymbols="false" horizontalGridLinesVisible="false" prefHeight="176.0" prefWidth="201.0" verticalGridLinesVisible="false">
                             <xAxis>
-                                <NumberAxis animated="false" label="Time (s)" side="BOTTOM" tickLabelsVisible="false">
+                                <NumberAxis animated="false" label="Time (h)" side="BOTTOM" tickLabelsVisible="false">
                                     <tickLabelFont>
                                         <Font size="1.0" />
                                     </tickLabelFont>
                                 </NumberAxis>
                             </xAxis>
                             <yAxis>
-                                <NumberAxis animated="false" autoRanging="false" label="Acceleration (m/s²)" side="LEFT" tickLabelsVisible="false" upperBound="0.02">
+                                <NumberAxis animated="false" autoRanging="false" label="Acceleration (km/h²)" side="LEFT" tickLabelsVisible="false" tickLength="0.0" upperBound="1000.0">
                                     <tickLabelFont>
                                         <Font size="1.0" />
                                     </tickLabelFont>
