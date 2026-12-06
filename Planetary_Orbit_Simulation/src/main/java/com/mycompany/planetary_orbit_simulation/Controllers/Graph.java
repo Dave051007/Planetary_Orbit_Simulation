@@ -209,4 +209,34 @@ public class Graph {
 
         return verticalLine;
     }
+    
+    /**
+    * Finds the smallest Y-coordinate value in the given data series.
+    * @param series the data series to examine
+    * @return the minimum Y-coordinate value
+    */
+    private double getMinimum(XYChart.Series<Number, Number> series) {
+        double min = Double.MAX_VALUE;
+
+        for (XYChart.Data<Number, Number> point : series.getData()) {
+            min = Math.min(min, point.getYValue().doubleValue());
+        }
+
+        return min;
+    }
+
+    /**
+    * Finds the largest Y-coordinate value in the given data series.
+    * @param series the data series to examine
+    * @return the maximum Y-coordinate value
+    */
+    private double getMaximum(XYChart.Series<Number, Number> series) {
+        double max = -Double.MAX_VALUE;
+
+        for (XYChart.Data<Number, Number> point : series.getData()) {
+            max = Math.max(max, point.getYValue().doubleValue());
+        }
+
+        return max;
+    }
 }
