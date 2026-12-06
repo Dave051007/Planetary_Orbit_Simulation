@@ -166,8 +166,10 @@ public class Physics {
                     planet.getX(),
                     planet.getY()
             );
-
+            
             calculateInitialVelocity(planet, orbitalRadius);
+            
+            planet.saveInitialValues();
         }
 
         calculateAccelerations(solarSystem);
@@ -188,17 +190,14 @@ public class Physics {
             return series;
         }
 
-        double x = planet.getX();
-        double y = planet.getY();
+        double x = planet.getStartX();
+        double y = planet.getStartY();
 
-        double vx = planet.getVx();
-        double vy = planet.getVy();
+        double vx = planet.getStartVx();
+        double vy = planet.getStartVy();
 
         double sunMass = planet.getSun().getMass();
         
-        // 1h
-//        double dt = 3600;
-
         // Divide the orbital period into 1000 intervals
         int numberOfSteps = 1000;
         double dt = orbitalPeriod / numberOfSteps;
@@ -252,11 +251,11 @@ public class Physics {
             return series;
         }
 
-        double x = planet.getX();
-        double y = planet.getY();
+        double x = planet.getStartX();
+        double y = planet.getStartY();
 
-        double vx = planet.getVx();
-        double vy = planet.getVy();
+        double vx = planet.getStartVx();
+        double vy = planet.getStartVy();
 
         double sunMass = planet.getSun().getMass();
 
