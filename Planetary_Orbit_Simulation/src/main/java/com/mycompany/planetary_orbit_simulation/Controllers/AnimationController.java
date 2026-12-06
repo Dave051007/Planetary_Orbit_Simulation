@@ -36,6 +36,7 @@ public class AnimationController {
     private static final double MAX_STEP = 3600;
     private double TIME_SCALE = 864000;     // 1 second = 864000 simulation seconds
     private final double INITIAL_TIME_SCALE = 864000;
+    private double simulationTime = 0;
 
     private Physics physics;
     
@@ -251,6 +252,8 @@ public class AnimationController {
 
                 double dt = elapsed * TIME_SCALE;
                 
+                simulationTime += dt;
+                
                 double remainingTime = dt;
 
                 while (remainingTime > 0) {
@@ -258,14 +261,6 @@ public class AnimationController {
                     physics.updatePhysics(solarSystem, step);
                     remainingTime -= step;
                 }
-                
-//                if (graphEnabled && graph != null) {
-//                    for (Planet planet : solarSystem.getPlanets()) {
-//                        graph.updateGraphs(planet, dt);
-//                    }
-////                    Planet earth = solarSystem.getPlanet("Earth");
-////                    graph.updateGraphs(earth, dt);
-//                }
                 
                 updateAllPlanetPositions();
             }
@@ -295,6 +290,7 @@ public class AnimationController {
     public void resetAnimation() {
         timer.stop();
         isRunning = false;
+        simulationTime = 0;
         
         for (Planet planet : solarSystem.getPlanets()) {
             planet.resetPosition();
@@ -312,12 +308,6 @@ public class AnimationController {
         updateAllPlanetPositions(); 
         
         previousTime = 0;
-//        
-//        if (graph != null) {
-//            graph.resetGraph();
-//        }
-//
-//        graphEnabled = false;
     }
     
     public void setAnimationSpeed(double speed) {
@@ -360,5 +350,9 @@ public class AnimationController {
     
     public SolarSystem getSolarSystem() {
         return solarSystem;
+    }
+
+    public double getSimulationTime() {
+        return simulationTime;
     }
 }
