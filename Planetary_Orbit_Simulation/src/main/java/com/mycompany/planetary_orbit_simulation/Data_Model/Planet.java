@@ -88,6 +88,17 @@ public class Planet {
         ax = 0;
         ay = 0;
     }
+    
+     /**
+     * Saves the planet's initial position and velocity.
+     */
+    public void saveInitialValues() {
+        startX = x;
+        startY = y;
+
+        startVx = vx;
+        startVy = vy;
+    }
 
     public double getStartX() {
         return startX;
