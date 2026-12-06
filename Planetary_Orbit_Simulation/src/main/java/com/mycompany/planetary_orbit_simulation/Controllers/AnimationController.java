@@ -73,7 +73,7 @@ public class AnimationController {
             updateAllPlanetPositions();
         });
         
-        physics.initializePlanetsPhysics(solarSystem);
+        initializePlanetsPhysics();
         
         initSun();
         initOrbits();
@@ -224,6 +224,23 @@ public class AnimationController {
     }
     
     /**
+     * Assigns all the planet's an initial speed and acceleration
+     */
+    private void initializePlanetsPhysics() {
+        for (Planet planet : solarSystem.getPlanets()) {
+            double orbitalRadius = Math.hypot(
+                    planet.getX() - solarSystem.getSun().getSunX(),
+                    planet.getY() - solarSystem.getSun().getSunY()
+            );
+
+            physics.calculateInitialVelocity(planet, orbitalRadius);
+        }
+
+        // Calculate initial gravitational accelerations
+        physics.calculateAccelerations(solarSystem);
+    }
+    
+    /**
      * Starts the planet motion animation
      */
     public void startAnimation() {
@@ -258,14 +275,6 @@ public class AnimationController {
                     physics.updatePhysics(solarSystem, step);
                     remainingTime -= step;
                 }
-                
-//                if (graphEnabled && graph != null) {
-//                    for (Planet planet : solarSystem.getPlanets()) {
-//                        graph.updateGraphs(planet, dt);
-//                    }
-////                    Planet earth = solarSystem.getPlanet("Earth");
-////                    graph.updateGraphs(earth, dt);
-//                }
                 
                 updateAllPlanetPositions();
             }
@@ -312,12 +321,6 @@ public class AnimationController {
         updateAllPlanetPositions(); 
         
         previousTime = 0;
-//        
-//        if (graph != null) {
-//            graph.resetGraph();
-//        }
-//
-//        graphEnabled = false;
     }
     
     public void setAnimationSpeed(double speed) {

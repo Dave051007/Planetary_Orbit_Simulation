@@ -11,11 +11,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.chart.LineChart;
-import javafx.scene.chart.XYChart;
-import javafx.scene.chart.NumberAxis;
-import com.mycompany.planetary_orbit_simulation.Data_Model.Planet;
-import com.mycompany.planetary_orbit_simulation.Data_Model.Physics;
+import javafx.scene.layout.VBox;
+import javafx.scene.shape.Line;
 
 /**
  * 
@@ -61,14 +58,10 @@ public class UIController {
     @FXML private Button minBtn;
     @FXML private Button plusBtn;
     
-    // Graphs
-    @FXML private LineChart<Number, Number> accelerationGraph;
-    @FXML private LineChart<Number, Number> velocityGraph;
+    // Orbit Line Legend
+    @FXML private VBox orbitLegendBox;
     
-    // Controllers
     private AnimationController animationController;
-    private Graph graph;
-    private Physics physics;
 
     public void initialize() {
         animationController = new AnimationController(animationAreaPane);
@@ -87,25 +80,7 @@ public class UIController {
         
         speedSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             animationController.setAnimationSpeed((double) newValue);
-        });
-        
-        // Graph
-        physics = new Physics();
-        
-        graph = new Graph(
-                velocityGraph,
-                accelerationGraph
-        );
-        
-        SolarSystem solarSystem = animationController.getSolarSystem();
-        
-        for (Planet planet : solarSystem.getPlanets()) {
-            double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
-            
-            planet.getShape().setOnMouseClicked(event -> {
-                graph.displayGraph(planet, orbitalPeriod);
-            });
-        }   
+        }); 
         
         minBtn.setOnAction(e -> {
             if (zoomSlider.getValue() > zoomSlider.getMin()) {
@@ -256,10 +231,5 @@ public class UIController {
         pauseBtn.setDisable(true);
         startBtn.setDisable(false);
         resetBtn.setDisable(true);
-    }
-    
-    @FXML
-    void displayCustomPlanetSettings(ActionEvent event) {
-        // change right side to customization panel
     }
 }
