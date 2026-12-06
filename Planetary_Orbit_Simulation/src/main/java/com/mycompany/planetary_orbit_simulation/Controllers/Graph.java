@@ -15,8 +15,11 @@ import javafx.scene.chart.XYChart;
  * @author Admin
  */
 public class Graph {
-    private LineChart<Number, Number> velocityMaker;
-    private LineChart<Number, Number> accelerationMaker;
+    private LineChart<Number, Number> velocityGraph;
+    private LineChart<Number, Number> accelerationGraph;
+    
+    private XYChart.Series<Number, Number> velocityLineSeries;
+    private XYChart.Series<Number, Number> accelerationLineSeries;
 
     private Physics physics;
     
@@ -29,16 +32,16 @@ public class Graph {
     private final double GRAVITATIONAL_CONSTANT = 6.6743e-11;
     
     public Graph(LineChart<Number, Number> velocityGraph, LineChart<Number, Number> accelerationGraph) {
-        this.velocityMaker = velocityGraph;
-        this.accelerationMaker = accelerationGraph;
+        this.velocityGraph = velocityGraph;
+        this.accelerationGraph = accelerationGraph;
     }
     
     /**
      * Clears acceleration and velocity graph data
      */
     public void resetGraph() {
-        accelerationMaker.getData().clear();
-        velocityMaker.getData().clear();
+        accelerationGraph.getData().clear();
+        velocityGraph.getData().clear();
     }
     
   /**
@@ -59,13 +62,15 @@ public class Graph {
             );
         
         resetGraph();
+
+
+       
+       // Set graph titles
+       velocitySeries.setName(null);
+       accelerationSeries.setName(planet.getName());
         
-        // Set graph titles
-        velocitySeries.setName(null);
-        accelerationSeries.setName(planet.getName());
-        
-        velocityMaker.getData().add(velocitySeries);
-        accelerationMaker.getData().add(accelerationSeries);
+       velocityGraph.getData().add(velocitySeries);
+       accelerationGraph.getData().add(accelerationSeries);
     }
     
         /**
@@ -239,4 +244,6 @@ public class Graph {
 
         return max;
     }
+    
+   
 }
