@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.chart.LineChart?>
-<?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
@@ -12,8 +10,6 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
-<?import javafx.scene.text.Font?>
 
 <BorderPane prefHeight="773.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.planetary_orbit_simulation.Controllers.UIController">
    <left>
@@ -88,48 +84,16 @@
             <Insets left="10.0" />
          </BorderPane.margin>
          <children>
-            <TitledPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="402.0" prefWidth="222.0" text="Graphs" VBox.vgrow="ALWAYS">
-               <content>
-                  <Pane prefHeight="200.0" prefWidth="200.0">
-                     <children>
-                        <LineChart fx:id="velocityGraph" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-14.0" layoutY="-9.0" legendVisible="false" prefHeight="205.0" prefWidth="207.0" verticalGridLinesVisible="false">
-                           <xAxis>
-                              <NumberAxis animated="false" label="Time (h)" side="BOTTOM" tickLabelsVisible="false">
-                                 <tickLabelFont>
-                                    <Font size="1.0" />
-                                 </tickLabelFont>
-                              </NumberAxis>
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis animated="false" autoRanging="false" label="Velocity (km/h)" lowerBound="10000.0" side="LEFT" tickLabelsVisible="false" tickLength="0.0" upperBound="250000.0">
-                                 <tickLabelFont>
-                                    <Font size="1.0" />
-                                 </tickLabelFont>
-                              </NumberAxis>
-                           </yAxis>
-                        </LineChart>
-                        <LineChart fx:id="accelerationGraph" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-16.0" layoutY="184.0" prefHeight="198.0" prefWidth="212.0" verticalGridLinesVisible="false">
-                           <xAxis>
-                              <NumberAxis animated="false" label="Time (h)" side="BOTTOM" tickLabelsVisible="false">
-                                 <tickLabelFont>
-                                    <Font size="1.0" />
-                                 </tickLabelFont>
-                              </NumberAxis>
-                           </xAxis>
-                           <yAxis>
-                              <NumberAxis animated="false" autoRanging="false" label="Acceleration (km/h²)" prefHeight="120.0" prefWidth="24.0" side="LEFT" tickLabelsVisible="false" tickLength="0.0" upperBound="1000.0">
-                                 <tickLabelFont>
-                                    <Font size="1.0" />
-                                 </tickLabelFont>
-                              </NumberAxis>
-                           </yAxis>
-                        </LineChart>
-                        <Line endX="-70.199951171875" endY="-34.19999694824219" layoutX="95.0" layoutY="43.0" startX="-70.199951171875" startY="106.59999084472656" />
-                        <Line endX="-70.199951171875" endY="-34.19999694824219" layoutX="95.0" layoutY="231.0" startX="-70.199951171875" startY="78.5999755859375" />
-                     </children>
-                  </Pane>
-               </content></TitledPane>
-            <TitledPane maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="232.0" prefWidth="222.0" text="Orbit Line Color" VBox.vgrow="NEVER" />
+            <TitledPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="350.0" prefWidth="145.0" text="Graphs" VBox.vgrow="ALWAYS" />
+            <TitledPane collapsible="false" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="264.0" prefWidth="200.0" text="Orbit Line Legend" VBox.vgrow="ALWAYS">
+                <content>
+                   <VBox fx:id="orbitLegendBox" spacing="8.0">
+                      <padding>
+                         <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                      </padding>
+                   </VBox>
+                </content>
+             </TitledPane>
          </children>
          <padding>
             <Insets top="10.0" />
@@ -144,7 +108,7 @@
             <Button fx:id="resetBtn" disable="true" layoutX="51.0" layoutY="27.0" mnemonicParsing="false" onAction="#resetAnimation" prefHeight="45.0" prefWidth="117.0" text="⟳ Reset" AnchorPane.leftAnchor="51.0" AnchorPane.topAnchor="27.0" />
             <Button fx:id="startBtn" layoutX="179.0" layoutY="27.0" mnemonicParsing="false" onAction="#startMotion" prefHeight="45.0" prefWidth="117.0" text="▶ Start" AnchorPane.leftAnchor="190.0" AnchorPane.topAnchor="28.0" />
             <Button fx:id="pauseBtn" disable="true" layoutX="704.0" layoutY="27.0" mnemonicParsing="false" onAction="#pauseAnimation" prefHeight="45.0" prefWidth="117.0" text="■ Pause" AnchorPane.rightAnchor="210.0" AnchorPane.topAnchor="28.0" />
-            <Slider fx:id="zoomSlider" blockIncrement="1.0" layoutX="354.0" layoutY="32.0" majorTickUnit="1.0" max="10.0" min="1.0" minorTickCount="0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="38.0" prefWidth="295.0" snapToTicks="true" value="1.0" AnchorPane.leftAnchor="365.0" AnchorPane.rightAnchor="385.0" AnchorPane.topAnchor="31.0" />
+            <Slider fx:id="zoomSlider" layoutX="354.0" layoutY="32.0" min="1.0" max="10.0" snapToTicks="true" majorTickUnit="1.0" minorTickCount="0" blockIncrement="1.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="38.0" prefWidth="295.0" value="1.0" AnchorPane.leftAnchor="365.0" AnchorPane.rightAnchor="385.0" AnchorPane.topAnchor="31.0" />
             <Button fx:id="minBtn" layoutX="321.0" layoutY="39.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="25.0" text="-" AnchorPane.leftAnchor="332.0" AnchorPane.topAnchor="38.0" />
             <Button fx:id="plusBtn" layoutX="653.0" layoutY="39.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="25.0" text="+" AnchorPane.rightAnchor="352.0" AnchorPane.topAnchor="38.0" />
             <Label fx:id="zoomLbl" alignment="CENTER" layoutX="486.0" layoutY="18.0" text="Zoom (x)" AnchorPane.leftAnchor="365.0" AnchorPane.rightAnchor="385.0" AnchorPane.topAnchor="10.0" />
