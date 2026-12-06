@@ -48,6 +48,8 @@ public class Graph {
      * @param orbitalPeriod the planet's orbital period in seconds
      */
     public void displayGraph(Planet planet, double orbitalPeriod) {
+        this.orbitalPeriod = orbitalPeriod;
+        
         XYChart.Series<Number, Number> velocitySeries =
                 calculateVelocityTimeSeries(planet, orbitalPeriod
             );
@@ -55,12 +57,12 @@ public class Graph {
         XYChart.Series<Number, Number> accelerationSeries =
                 calculateAccelerationTimeSeries(planet, orbitalPeriod
             );
-
+        
+        resetGraph();
+        
         // Set graph titles
         velocitySeries.setName(null);
         accelerationSeries.setName(planet.getName());
-
-        resetGraph();
         
         velocityMaker.getData().add(velocitySeries);
         accelerationMaker.getData().add(accelerationSeries);
@@ -188,5 +190,23 @@ public class Graph {
         }
 
         return series;
+    }
+    
+    /**
+    * Creates a vertical line spanning the specified minimum and
+    * maximum Y-axis values, initially positioned at X = 0.
+    * @param min the minimum Y-coordinate of the line
+    * @param max the maximum Y-coordinate of the line
+    * @return the a series containing two data points connected to form a vertical line
+    */
+    private XYChart.Series<Number, Number> createVerticalLineSeries(double min, double max) {
+        XYChart.Series<Number, Number> verticalLine = new XYChart.Series<>();
+
+        verticalLine.setName("");
+
+        verticalLine.getData().add(new XYChart.Data<>(0, min));
+        verticalLine.getData().add(new XYChart.Data<>(0, max));
+
+        return verticalLine;
     }
 }
