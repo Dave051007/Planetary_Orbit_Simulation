@@ -197,7 +197,11 @@ public class Physics {
         double sunMass = planet.getSun().getMass();
         
         // 1h
-        double dt = 3600;
+//        double dt = 3600;
+
+        // Divide the orbital period into 1000 intervals
+        int numberOfSteps = 1000;
+        double dt = orbitalPeriod / numberOfSteps;
 
         double distance = Math.hypot(x, y);
 
@@ -206,8 +210,8 @@ public class Physics {
 
         series.getData().add(new XYChart.Data<>(0, Math.hypot(vx, vy) * 3.6));
 
-        // add data per hour
-        for (int i = 1; i * dt <= orbitalPeriod; i++) {
+        // Calculate velocity for each 1000 intervals
+        for (int i = 1; i <= numberOfSteps; i++) {
             double newX = x + vx * dt + 0.5 * ax * dt * dt;
             double newY = y + vy * dt + 0.5 * ay * dt * dt;
 
@@ -225,8 +229,11 @@ public class Physics {
             ay = newAy;
 
             double speed = Math.hypot(vx, vy) * 3.6;
+
+            // Convert time from seconds to hours
+            double time = (i * dt) / 3600.0;
             
-            series.getData().add(new XYChart.Data<>(i, speed));
+            series.getData().add(new XYChart.Data<>(time, speed));
         }
 
         return series;
@@ -252,9 +259,10 @@ public class Physics {
         double vy = planet.getVy();
 
         double sunMass = planet.getSun().getMass();
-        
-        // 1hr
-        double dt = 3600;
+
+        // Divide the orbital period into 1000 intervals
+        int numberOfSteps = 1000;
+        double dt = orbitalPeriod / numberOfSteps;
 
         double distance = Math.hypot(x, y);
 
@@ -264,8 +272,8 @@ public class Physics {
         // add data in km/h^2 -> by multiplying 12960
         series.getData().add(new XYChart.Data<>(0, Math.hypot(ax, ay) * 12960));
 
-        // get acceleratoin for each hour of orbital period
-        for (int i = 1; i * dt <= orbitalPeriod; i++) {
+        // Calculate acceleration per interval
+        for (int i = 1; i <= numberOfSteps; i++) {
             double newX = x + vx * dt + 0.5 * ax * dt * dt;
             double newY = y + vy * dt + 0.5 * ay * dt * dt;
 
@@ -284,8 +292,11 @@ public class Physics {
             ay = newAy;
 
             double acceleration = Math.hypot(ax, ay) * 12960;
+            
+            // covert time from seconds to hours
+            double time = (i * dt) / 3600.0;
 
-            series.getData().add(new XYChart.Data<>(i, acceleration));
+            series.getData().add(new XYChart.Data<>(time, acceleration));
         }
 
         return series;
