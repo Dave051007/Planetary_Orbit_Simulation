@@ -20,6 +20,12 @@ public class Graph {
 
     private Physics physics;
     
+    private double orbitalPeriod;
+    private double velocityMin;
+    private double velocityMax;
+    private double accelerationMin;
+    private double accelerationMax;
+    
     private final double GRAVITATIONAL_CONSTANT = 6.6743e-11;
     
     public Graph(LineChart<Number, Number> velocityGraph, LineChart<Number, Number> accelerationGraph) {
