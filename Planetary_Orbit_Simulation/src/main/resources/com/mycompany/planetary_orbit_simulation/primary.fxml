@@ -92,7 +92,7 @@
                <content>
                   <Pane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <LineChart fx:id="velocityGraph" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-14.0" layoutY="-9.0" legendVisible="false" prefHeight="205.0" prefWidth="207.0" verticalGridLinesVisible="false">
+                        <LineChart fx:id="velocityGraph" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-14.0" layoutY="-9.0" legendVisible="false" prefHeight="213.0" prefWidth="207.0" verticalGridLinesVisible="false">
                            <xAxis>
                               <NumberAxis animated="false" label="Time (h)" side="BOTTOM" tickLabelsVisible="false">
                                  <tickLabelFont>
@@ -108,7 +108,7 @@
                               </NumberAxis>
                            </yAxis>
                         </LineChart>
-                        <LineChart fx:id="accelerationGraph" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-16.0" layoutY="184.0" prefHeight="198.0" prefWidth="212.0" verticalGridLinesVisible="false">
+                        <LineChart fx:id="accelerationGraph" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-16.0" layoutY="173.0" prefHeight="209.0" prefWidth="212.0" verticalGridLinesVisible="false">
                            <xAxis>
                               <NumberAxis animated="false" label="Time (h)" side="BOTTOM" tickLabelsVisible="false">
                                  <tickLabelFont>
@@ -117,15 +117,15 @@
                               </NumberAxis>
                            </xAxis>
                            <yAxis>
-                              <NumberAxis animated="false" autoRanging="false" label="Acceleration (km/h²)" prefHeight="120.0" prefWidth="24.0" side="LEFT" tickLabelsVisible="false" tickLength="0.0" upperBound="1000.0">
+                              <NumberAxis animated="false" autoRanging="false" label="Acceleration (km/h²)" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="158.0" prefWidth="24.0" side="LEFT" tickLabelsVisible="false" tickLength="0.0" upperBound="1000.0">
                                  <tickLabelFont>
                                     <Font size="1.0" />
                                  </tickLabelFont>
                               </NumberAxis>
                            </yAxis>
                         </LineChart>
-                        <Line endX="-70.199951171875" endY="-34.19999694824219" layoutX="95.0" layoutY="43.0" startX="-70.199951171875" startY="106.59999084472656" />
-                        <Line endX="-70.199951171875" endY="-34.19999694824219" layoutX="95.0" layoutY="231.0" startX="-70.199951171875" startY="78.5999755859375" />
+                        <Line endX="-70.199951171875" endY="-34.19999694824219" layoutX="95.0" layoutY="43.0" startX="-70.199951171875" startY="106.59999084472656" stroke="#dcd4d4" />
+                        <Line endX="-70.199951171875" endY="-34.19999694824219" layoutX="95.0" layoutY="231.0" startX="-70.199951171875" startY="78.5999755859375" stroke="#dcd4d4" />
                      </children>
                   </Pane>
                </content></TitledPane>
