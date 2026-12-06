@@ -91,8 +91,7 @@ public class UIController {
         
         graph = new Graph(
                 velocityGraph,
-                accelerationGraph,
-                physics
+                accelerationGraph
         );
         
         SolarSystem solarSystem = animationController.getSolarSystem();
