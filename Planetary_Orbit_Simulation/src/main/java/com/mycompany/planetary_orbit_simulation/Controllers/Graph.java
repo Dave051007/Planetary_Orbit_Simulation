@@ -24,10 +24,8 @@ public class Graph {
     private Physics physics;
     
     private double orbitalPeriod;
-    private double velocityMin;
-    private double velocityMax;
-    private double accelerationMin;
-    private double accelerationMax;
+    private final double velocityMax = 250000;
+    private final double accelerationMax = 10000;
     
     private final double GRAVITATIONAL_CONSTANT = 6.6743e-11;
     
@@ -66,16 +64,9 @@ public class Graph {
         
         resetGraph();
 
-        // Calculate the vertical limits of each graph
-       velocityMin = getMinimum(velocitySeries);
-       velocityMax = getMaximum(velocitySeries);
-
-       accelerationMin = getMinimum(accelerationSeries);
-       accelerationMax = getMaximum(accelerationSeries);
-
        // Create vertical line indicator series
-       velocityLineSeries = createVerticalLineSeries(velocityMin, velocityMax);
-       accelerationLineSeries = createVerticalLineSeries(accelerationMin, accelerationMax);
+       velocityLineSeries = createVerticalLineSeries(0, velocityMax);
+       accelerationLineSeries = createVerticalLineSeries(0, accelerationMax);
        
        // Set graph titles
        velocitySeries.setName(null);
@@ -231,36 +222,6 @@ public class Graph {
     }
     
     /**
-    * Finds the smallest Y-coordinate value in the given data series.
-    * @param series the data series to examine
-    * @return the minimum Y-coordinate value
-    */
-    private double getMinimum(XYChart.Series<Number, Number> series) {
-        double min = Double.MAX_VALUE;
-
-        for (XYChart.Data<Number, Number> point : series.getData()) {
-            min = Math.min(min, point.getYValue().doubleValue());
-        }
-
-        return min;
-    }
-
-    /**
-    * Finds the largest Y-coordinate value in the given data series.
-    * @param series the data series to examine
-    * @return the maximum Y-coordinate value
-    */
-    private double getMaximum(XYChart.Series<Number, Number> series) {
-        double max = -Double.MAX_VALUE;
-
-        for (XYChart.Data<Number, Number> point : series.getData()) {
-            max = Math.max(max, point.getYValue().doubleValue());
-        }
-
-        return max;
-    }
-    
-    /**
     * Updates the vertical marker lines on the velocity and acceleration graphs
     * to indicate the planet's current simulation time. The marker positions
     * repeat after each complete orbit and are converted from seconds to hours.
@@ -282,7 +243,7 @@ public class Graph {
         velocityLineSeries.getData().clear();
 
         velocityLineSeries.getData().add(
-                new XYChart.Data<>(timeHours, velocityMin)
+                new XYChart.Data<>(timeHours, 0)
         );
 
         velocityLineSeries.getData().add(
@@ -293,7 +254,7 @@ public class Graph {
         accelerationLineSeries.getData().clear();
 
         accelerationLineSeries.getData().add(
-                new XYChart.Data<>(timeHours, accelerationMin)
+                new XYChart.Data<>(timeHours, 0)
         );
 
         accelerationLineSeries.getData().add(
