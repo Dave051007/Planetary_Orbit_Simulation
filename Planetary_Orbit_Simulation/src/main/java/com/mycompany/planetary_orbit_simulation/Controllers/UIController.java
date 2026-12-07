@@ -258,6 +258,15 @@ public class UIController {
         refreshPlanetInfo();
     }
 
+    private void clearSelection() {
+        if (selectedPlanet != null) {
+            selectedPlanet.getShape().setStroke(null);
+        }
+        animationController.getSolarSystem().getSun().getShape().setStroke(null);
+        selectedPlanet = null;
+        sunSelected = false;
+    }
+
     private void refreshPlanetInfo() {
         if (sunSelected) {
             Sun sun = animationController.getSolarSystem().getSun();
