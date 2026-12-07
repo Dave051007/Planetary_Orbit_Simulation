@@ -68,10 +68,6 @@ public class Graph {
        velocityLineSeries = createVerticalLineSeries(0, velocityMax);
        accelerationLineSeries = createVerticalLineSeries(0, accelerationMax);
        
-       // Set graph titles
-       velocitySeries.setName(null);
-       accelerationSeries.setName(planet.getName());
-        
        velocityGraph.getData().add(velocitySeries);
        velocityGraph.getData().add(velocityLineSeries);
        
