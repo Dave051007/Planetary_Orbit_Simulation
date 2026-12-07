@@ -233,6 +233,12 @@ public class UIController {
             planet.getShape().setOnMouseClicked(e -> selectPlanet(planet));
         }
 
+
+        // Refresh the info panel 10 times per second
+        Timeline infoRefresh = new Timeline(
+                new KeyFrame(Duration.millis(100), e -> refreshPlanetInfo()));
+        infoRefresh.setCycleCount(Timeline.INDEFINITE);
+        infoRefresh.play();        
     }
     
     private void selectPlanet(Planet planet) {
@@ -253,6 +259,17 @@ public class UIController {
     }
 
     private void refreshPlanetInfo() {
+        if (sunSelected) {
+            Sun sun = animationController.getSolarSystem().getSun();
+            planetNameLbl.setText("Name: Sun");
+            massLbl.setText(String.format("Mass (kg): %.4e", sun.getMass()));
+            positionLbl.setText("Position (x,y) km: (0, 0) (origin)");
+            velocityLbl.setText("Velocity (km/s): 0.00");
+            accelerationLbl.setText("Acceleration (km/s²): 0");
+            distanceSunLbl.setText("Distance from Sun (km): 0");
+            return;
+        }
+
         if (selectedPlanet == null) {
             return;
         }
