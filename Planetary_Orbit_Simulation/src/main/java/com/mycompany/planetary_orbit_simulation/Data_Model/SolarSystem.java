@@ -46,11 +46,11 @@ public class SolarSystem {
 
         // Uranus
         planets.add(new Planet("Uranus", 8.6810e25,
-                2.871e12, 0, 8, Color.LIGHTBLUE, "uranus.png"));
+                2.871e12, 0, 7, Color.LIGHTBLUE, "uranus.png"));
 
         // Neptune
         planets.add(new Planet("Neptune", 1.02413e26,
-                4.495e12, 0, 8, Color.DARKBLUE, "neptune.png"));
+                4.495e12, 0, 6, Color.DARKBLUE, "neptune.png"));
         
         for (Planet planet : planets) {
             planet.setSun(sun);
