@@ -233,6 +233,11 @@ public class UIController {
             planet.getShape().setOnMouseClicked(e -> selectPlanet(planet));
         }
 
+        // Click the Sun to show its info
+        system.getSun().getShape().setCursor(Cursor.HAND);
+        system.getSun().getShape().setOnMouseClicked(e -> selectSun());
+
+        selectPlanet(system.getPlanet("Earth"));   // default selection
 
         // Refresh the info panel 10 times per second
         Timeline infoRefresh = new Timeline(
