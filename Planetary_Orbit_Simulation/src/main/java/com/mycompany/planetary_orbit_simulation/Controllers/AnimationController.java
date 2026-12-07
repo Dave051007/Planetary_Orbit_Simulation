@@ -363,6 +363,7 @@ public class AnimationController {
             );
 
             physics.calculateInitialVelocity(planet, orbitalRadius);
+            planet.saveInitialValues();
         }
 
         // Calculate initial gravitational accelerations

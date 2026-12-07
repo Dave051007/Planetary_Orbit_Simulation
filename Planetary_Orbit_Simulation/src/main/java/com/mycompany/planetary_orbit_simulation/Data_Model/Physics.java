@@ -12,6 +12,34 @@ public class Physics {
     private final double GRAVITATIONAL_CONSTANT = 6.6743e-11;
     private boolean sunGravityOn = true;
     
+     /**
+     * Calculates the orbital period (the time it takes for a planet to make a
+     * full revolution around the Sun).
+     * @param planet the planet that revolves around the Sun
+     * @return orbital period in seconds
+     */
+    public int calculateOrbitalPeriod(Planet planet) {
+        double distance = Math.hypot(
+                planet.getX() - planet.getSun().getSunX(),
+                planet.getY() - planet.getSun().getSunY());
+
+        double sunMass = planet.getSun().getMass();
+        double planetMass = planet.getMass();
+
+        double circularSpeed = Math.sqrt(GRAVITATIONAL_CONSTANT * sunMass / distance);
+        double speed = circularSpeed * 0.95;
+
+        // semi-major axis of the elliptical orbit
+        double semiMajorAxis = 1.0 / (2.0 / distance - (speed * speed)
+                / (GRAVITATIONAL_CONSTANT * (sunMass + planetMass)));
+
+        // Kepler's third law
+        double orbitalPeriod = 2 * Math.PI * Math.sqrt(Math.pow(semiMajorAxis, 3)
+                / (GRAVITATIONAL_CONSTANT * (sunMass + planetMass)));
+
+        return (int) orbitalPeriod;
+    }
+    
     /**
      * Calculates the orbital acceleration of a planet based on the planet's parameters
      */

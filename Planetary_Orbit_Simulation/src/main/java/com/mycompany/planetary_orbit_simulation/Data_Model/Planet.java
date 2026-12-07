@@ -19,6 +19,8 @@ public class Planet {
     
     private double startX;
     private double startY;
+    private double startVx;
+    private double startVy;
     
     // velocity
     private double vx;
@@ -51,7 +53,9 @@ public class Planet {
         // Indicates direction
         this.vx = 0;
         this.vy = 0;
-
+        this.startVx = 0;
+        this.startVy = 0;
+        
         // Initial values are 0
         this.ax = 0;
         this.ay = 0;
@@ -74,11 +78,36 @@ public class Planet {
         x = startX;
         y = startY;
 
-        vx = 0;
-        vy = 0;
+        vx = startVx;
+        vy = startVy;
 
         ax = 0;
         ay = 0;
+    }
+    
+    /** Saves the planet's initial position and velocity.
+     */
+    public void saveInitialValues() {
+        startX = x;
+        startY = y;
+        startVx = vx;
+        startVy = vy;
+    }
+
+    public double getStartX() {
+        return startX;
+    }
+    
+    public double getStartY()  {
+        return startY;
+    }
+    
+    public double getStartVx() {
+        return startVx;
+    }
+    
+    public double getStartVy() {
+        return startVy;
     }
 
     public Circle getShape() {
