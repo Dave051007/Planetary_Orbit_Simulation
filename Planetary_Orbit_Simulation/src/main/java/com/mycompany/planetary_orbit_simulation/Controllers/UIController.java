@@ -61,6 +61,7 @@ public class UIController {
     // Graphs
     @FXML private LineChart<Number, Number> accelerationGraph;
     @FXML private LineChart<Number, Number> velocityGraph;
+    @FXML private Label planetNameLabelGraph;
     
     // Controllers
     private AnimationController animationController;
@@ -94,6 +95,8 @@ public class UIController {
                 accelerationGraph
         );
         
+        animationController.setGraph(graph);
+        
         SolarSystem solarSystem = animationController.getSolarSystem();
         
         for (Planet planet : solarSystem.getPlanets()) {
@@ -101,6 +104,10 @@ public class UIController {
             
             planet.getShape().setOnMouseClicked(event -> {
                 graph.displayGraph(planet, orbitalPeriod);
+                
+                planetNameLabelGraph.setText(planet.getName());
+                
+                graph.updateCurrentPosition(animationController.getSimulationTime());
             });
         }   
         
@@ -232,7 +239,7 @@ public class UIController {
     
     @FXML
     void resetAnimation(ActionEvent event) {
-        animationController.resetAnimation();
+        animationController.resetAnimation(planetNameLabelGraph);
         pauseBtn.setDisable(true);
         startBtn.setDisable(false);
         resetBtn.setDisable(true);

@@ -12,7 +12,6 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane prefHeight="773.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.planetary_orbit_simulation.Controllers.UIController">
@@ -92,7 +91,7 @@
                <content>
                   <Pane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <LineChart fx:id="velocityGraph" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-14.0" layoutY="-9.0" legendVisible="false" prefHeight="213.0" prefWidth="207.0" verticalGridLinesVisible="false">
+                        <LineChart fx:id="velocityGraph" animated="false" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-14.0" layoutY="13.0" legendVisible="false" prefHeight="191.0" prefWidth="207.0" verticalGridLinesVisible="false">
                            <xAxis>
                               <NumberAxis animated="false" label="Time (h)" side="BOTTOM" tickLabelsVisible="false">
                                  <tickLabelFont>
@@ -108,7 +107,7 @@
                               </NumberAxis>
                            </yAxis>
                         </LineChart>
-                        <LineChart fx:id="accelerationGraph" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-16.0" layoutY="173.0" prefHeight="209.0" prefWidth="212.0" verticalGridLinesVisible="false">
+                        <LineChart fx:id="accelerationGraph" animated="false" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-16.0" layoutY="173.0" legendVisible="false" prefHeight="209.0" prefWidth="212.0" verticalGridLinesVisible="false">
                            <xAxis>
                               <NumberAxis animated="false" label="Time (h)" side="BOTTOM" tickLabelsVisible="false">
                                  <tickLabelFont>
@@ -124,8 +123,7 @@
                               </NumberAxis>
                            </yAxis>
                         </LineChart>
-                        <Line endX="-70.199951171875" endY="-34.19999694824219" layoutX="95.0" layoutY="43.0" startX="-70.199951171875" startY="106.59999084472656" stroke="#dcd4d4" />
-                        <Line endX="-70.199951171875" endY="-34.19999694824219" layoutX="95.0" layoutY="231.0" startX="-70.199951171875" startY="78.5999755859375" stroke="#dcd4d4" />
+                        <Label fx:id="planetNameLabelGraph" alignment="CENTER" layoutX="71.0" layoutY="5.0" prefHeight="17.0" prefWidth="54.0" textAlignment="CENTER" />
                      </children>
                   </Pane>
                </content></TitledPane>
