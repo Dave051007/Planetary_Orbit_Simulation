@@ -246,6 +246,13 @@ public class UIController {
         infoRefresh.play();        
     }
     
+    /**
+     * Makes a planet the body shown in the Planet Parameters panel.
+     * Clears any previous selection, outlines the planet in white,
+     * and refreshes the panel immediately.
+     *
+     * @param planet the planet to select; if null, nothing is selected
+     */
     private void selectPlanet(Planet planet) {
         clearSelection();
         selectedPlanet = planet;
@@ -256,6 +263,11 @@ public class UIController {
         refreshPlanetInfo();
     }
 
+     /**
+     * Makes the Sun the body shown in the Planet Parameters panel.
+     * Clears any previous selection, outlines the Sun in white,
+     * and refreshes the panel immediately.
+     */
     private void selectSun() {
         clearSelection();
         sunSelected = true;
@@ -263,6 +275,13 @@ public class UIController {
         refreshPlanetInfo();
     }
 
+     /**
+     * Deselects whichever body is currently selected.
+     * Removes the white outline from the selected planet and from the Sun,
+     * then resets selectedPlanet to null and sunSelected to false. Called at
+     * the start of selectPlanet(planet) and selectSun() so only one body is
+     * highlighted at a time.
+     */
     private void clearSelection() {
         if (selectedPlanet != null) {
             selectedPlanet.getShape().setStroke(null);
@@ -272,13 +291,21 @@ public class UIController {
         sunSelected = false;
     }
 
+    /**
+     * The Sun is fixed at the origin in the simulation, so its position,
+     * acceleration and distance are shown as zero. Its velocity is the
+     * real-life value (about 230 km/s around the Milky Way's center), shown
+     * for realism only and not used by the physics code.
+     */
+    
     private void refreshPlanetInfo() {
         if (sunSelected) {
             Sun sun = animationController.getSolarSystem().getSun();
             planetNameLbl.setText("Name: Sun");
             massLbl.setText(String.format("Mass (kg): %.4e", sun.getMass()));
             positionLbl.setText("Position (x,y) km: (0, 0) (origin)");
-            velocityLbl.setText("Velocity (km/s): 0.00");
+            velocityLbl.setText(String.format("Velocity (km/s): ~%.0f (around galaxy)",
+                    230.0)); // Sun galactic speed 230.0 km/s
             accelerationLbl.setText("Acceleration (km/s²): 0");
             distanceSunLbl.setText("Distance from Sun (km): 0");
             return;
