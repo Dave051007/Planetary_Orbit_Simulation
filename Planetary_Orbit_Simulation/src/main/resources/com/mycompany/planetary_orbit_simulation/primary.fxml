@@ -34,7 +34,7 @@
                </content></TitledPane>
             <TitledPane collapsible="false" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="159.0" text="Planet Parameters" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="8.0">
+                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="2.0">
                      <children>
                         <Label fx:id="planetNameLbl" maxWidth="1.7976931348623157E308" prefHeight="28.0" prefWidth="67.0" text="Planet name: " />
                         <Label fx:id="massLbl" maxWidth="1.7976931348623157E308" prefHeight="28.0" prefWidth="67.0" text="Mass (kg): " />

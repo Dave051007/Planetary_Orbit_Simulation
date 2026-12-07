@@ -2,9 +2,13 @@ package com.mycompany.planetary_orbit_simulation.Controllers;
 
 import com.mycompany.planetary_orbit_simulation.Data_Model.Planet;
 import com.mycompany.planetary_orbit_simulation.Data_Model.SolarSystem;
+import com.mycompany.planetary_orbit_simulation.Data_Model.Sun;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -12,7 +16,9 @@ import javafx.scene.control.Slider;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
+import javafx.util.Duration;
 
 /**
  * 
@@ -66,6 +72,8 @@ public class UIController {
     @FXML private Label planetNameLabelGraph;
     
     private AnimationController animationController;
+    private Planet selectedPlanet;
+    private boolean sunSelected = false;    
 
     public void initialize() {
         animationController = new AnimationController(animationAreaPane);
@@ -133,7 +141,9 @@ public class UIController {
         });
         
         // Show trails checkbox listener
-        //
+        trailsShowCb.selectedProperty().addListener((obs, oldValue, newValue) -> {
+            animationController.setTrailsVisible(newValue);
+        });
         
         // Show orbit lines checkbox listener
         orbitLinesShowCb.selectedProperty().addListener((obs, oldValue, newValue) -> {
@@ -238,6 +248,115 @@ public class UIController {
         // Planets are visible by default as well as their orbit lines
         animationController.setPlanetsVisible(planetsShowCb.isSelected());
         animationController.setOrbitLinesVisible(orbitLinesShowCb.isSelected());
+        
+        // Let the labels wrap inside the narrow panel
+        for (Label lbl : new Label[] {planetNameLbl, massLbl, positionLbl,
+                velocityLbl, accelerationLbl, distanceSunLbl}) {
+            lbl.setWrapText(true);
+            lbl.setPrefHeight(Label.USE_COMPUTED_SIZE);  // let height grow with the text
+            lbl.setMinHeight(Label.USE_PREF_SIZE);       // never squash the wrapped lines
+        }
+
+        // Click any planet to show its info
+        for (Planet planet : system.getPlanets()) {
+            planet.getShape().setCursor(Cursor.HAND);
+            planet.getShape().setOnMouseClicked(e -> selectPlanet(planet));
+        }
+
+        // Click the Sun to show its info
+        system.getSun().getShape().setCursor(Cursor.HAND);
+        system.getSun().getShape().setOnMouseClicked(e -> selectSun());
+
+        selectPlanet(system.getPlanet("Earth"));   // default selection
+
+        // Refresh the info panel 10 times per second
+        Timeline infoRefresh = new Timeline(
+                new KeyFrame(Duration.millis(100), e -> refreshPlanetInfo()));
+        infoRefresh.setCycleCount(Timeline.INDEFINITE);
+        infoRefresh.play();        
+    }
+    
+    /**
+     * Makes a planet the body shown in the Planet Parameters panel.
+     * Clears any previous selection, outlines the planet in white,
+     * and refreshes the panel immediately.
+     *
+     * @param planet the planet to select; if null, nothing is selected
+     */
+    private void selectPlanet(Planet planet) {
+        clearSelection();
+        selectedPlanet = planet;
+        if (selectedPlanet != null) {
+            selectedPlanet.getShape().setStroke(Color.WHITE);
+        }
+        
+        refreshPlanetInfo();
+    }
+
+     /**
+     * Makes the Sun the body shown in the Planet Parameters panel.
+     * Clears any previous selection, outlines the Sun in white,
+     * and refreshes the panel immediately.
+     */
+    private void selectSun() {
+        clearSelection();
+        sunSelected = true;
+        animationController.getSolarSystem().getSun().getShape().setStroke(Color.WHITE);
+        refreshPlanetInfo();
+    }
+
+     /**
+     * Deselects whichever body is currently selected.
+     * Removes the white outline from the selected planet and from the Sun,
+     * then resets selectedPlanet to null and sunSelected to false. Called at
+     * the start of selectPlanet(planet) and selectSun() so only one body is
+     * highlighted at a time.
+     */
+    private void clearSelection() {
+        if (selectedPlanet != null) {
+            selectedPlanet.getShape().setStroke(null);
+        }
+        animationController.getSolarSystem().getSun().getShape().setStroke(null);
+        selectedPlanet = null;
+        sunSelected = false;
+    }
+
+    /**
+     * The Sun is fixed at the origin in the simulation, so its position,
+     * acceleration and distance are shown as zero. Its velocity is the
+     * real-life value (about 230 km/s around the Milky Way's center), shown
+     * for realism only and not used by the physics code.
+     */
+    
+    private void refreshPlanetInfo() {
+        if (sunSelected) {
+            Sun sun = animationController.getSolarSystem().getSun();
+            planetNameLbl.setText("Name: Sun");
+            massLbl.setText(String.format("Mass (kg): %.4e", sun.getMass()));
+            positionLbl.setText("Position (x,y) km: (0, 0) (origin)");
+            velocityLbl.setText(String.format("Velocity (km/s): ~%.0f (around galaxy)",
+                    230.0)); // Sun galactic speed 230.0 km/s
+            accelerationLbl.setText("Acceleration (km/s²): 0");
+            distanceSunLbl.setText("Distance from Sun (km): 0");
+            return;
+        }
+
+        if (selectedPlanet == null) {
+            return;
+        }
+
+        Planet p = selectedPlanet;
+        double dxKm = (p.getX() - p.getSun().getSunX()) / 1000.0;
+        double dyKm = (p.getY() - p.getSun().getSunY()) / 1000.0;
+        double speedKmS = Math.hypot(p.getVx(), p.getVy()) / 1000.0;
+        double accKmS2 = Math.hypot(p.getAx(), p.getAy()) / 1000.0;
+
+        planetNameLbl.setText("Name: " + p.getName());
+        massLbl.setText(String.format("Mass (kg): %.4e", p.getMass()));
+        positionLbl.setText(String.format("Position (x,y) km: (%.3e, %.3e)", dxKm, dyKm));
+        velocityLbl.setText(String.format("Velocity (km/s): %.2f", speedKmS));
+        accelerationLbl.setText(String.format("Acceleration (km/s²): %.3e", accKmS2));
+        distanceSunLbl.setText(String.format("Distance from Sun (km): %.4e", Math.hypot(dxKm, dyKm)));
     }
     
     @FXML
