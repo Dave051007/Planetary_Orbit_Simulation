@@ -8,7 +8,9 @@ import com.mycompany.planetary_orbit_simulation.Data_Model.Physics;
 import com.mycompany.planetary_orbit_simulation.Data_Model.Planet;
 import com.mycompany.planetary_orbit_simulation.Data_Model.SolarSystem;
 import com.mycompany.planetary_orbit_simulation.Data_Model.Sun;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javafx.animation.AnimationTimer;
 import javafx.beans.binding.Bindings;
@@ -21,6 +23,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Polyline;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 
@@ -44,6 +47,15 @@ public class AnimationController {
     private final Pane animationPane;
     private final SolarSystem solarSystem;
     private final BooleanProperty orbitLinesVisible = new SimpleBooleanProperty(true);
+    private static final int MAX_TRAIL_POINTS = 250;   // longest a trail can get
+    private static final int TRAIL_SAMPLE_EVERY = 2;   // record a point every N frames
+    private final BooleanProperty trailsVisible = new SimpleBooleanProperty(false);
+    private final Map<Planet, Polyline> trails = new HashMap<>();
+    private final Map<Planet, List<double[]>> trailPoints = new HashMap<>();
+    private int trailFrameCounter = 0;
+    private final Map<Planet, Double> trailElapsedTime = new HashMap<>();
+    private final Map<Planet, Double> trailSampleIntervals = new HashMap<>();
+    
     private final DoubleProperty zoom = new SimpleDoubleProperty(1.0);
     private double sunBaseRadius;     // the Sun's size at 1x zoom
     
@@ -77,10 +89,11 @@ public class AnimationController {
             updateAllPlanetPositions();
         });
         
-        physics.initializePlanetsPhysics(solarSystem);
+        initializePlanetsPhysics();
         
         initSun();
         initOrbits();
+        initTrails();
         initPlanets();
     }
     
@@ -136,6 +149,8 @@ public class AnimationController {
         for (Planet planet : solarSystem.getPlanets()) {
             updatePlanetPosition(planet);
         }
+        
+        redrawTrails();
     }
     
     /**
@@ -174,6 +189,149 @@ public class AnimationController {
             animationPane.getChildren().add(orbit);
         }
     }
+    
+    /**
+     * Converts a real-world position (meters) into a position in the
+     * animation pane, using the same scaling as the planets.
+     */
+    private double[] toScreen(double realX, double realY) {
+        Circle sunShape = solarSystem.getSun().getShape();
+        double sunX = sunShape.getCenterX();
+        double sunY = sunShape.getCenterY();
+
+        double dx = realX - solarSystem.getSun().getSunX();
+        double dy = realY - solarSystem.getSun().getSunY();
+        double realDistance = Math.hypot(dx, dy);
+
+        if (realDistance == 0) {
+            return new double[] {sunX, sunY};
+        }
+
+        double screenDistance = Math.sqrt(realDistance / MAX_ORBIT) * getMaxScreenDistance();
+        return new double[] {
+            sunX + dx / realDistance * screenDistance,
+            sunY + dy / realDistance * screenDistance
+        };
+    }
+
+    /**
+     * Creates an empty trail line for every planet and adds it to the
+     * animation pane. A trail shows only when trails are on, its planet
+     * is in the pane, and the planets are shown.
+     */
+    private void initTrails() {
+        for (Planet planet : solarSystem.getPlanets()) {
+            Polyline trail = new Polyline();
+            trail.setFill(null);
+            trail.setStroke(planet.getColor().deriveColor(0, 1, 1, 0.9));
+            trail.setStrokeWidth(1.5);
+            trail.setMouseTransparent(true);
+            trail.setManaged(false);
+            trail.visibleProperty().bind(
+                    trailsVisible
+                    .and(planet.getShape().parentProperty().isNotNull())
+                    .and(planet.getShape().visibleProperty()));
+
+            trails.put(planet, trail);
+            trailPoints.put(planet, new ArrayList<>());
+            
+            trailElapsedTime.put(planet, 0.0);
+            
+            double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
+            trailSampleIntervals.put(planet, orbitalPeriod / MAX_TRAIL_POINTS);
+            
+            animationPane.getChildren().add(trail);
+        }
+    }
+
+    /**
+     * Saves each planet's current real position to its trail history.
+     * Keeps only the most recent MAX_TRAIL_POINTS positions.
+     */
+    private void recordTrailPoints(double step) {
+        if (!trailsVisible.get()) {
+            return;
+        }
+
+        trailFrameCounter++;
+
+        if (trailFrameCounter % TRAIL_SAMPLE_EVERY != 0) {
+            return;
+        }
+
+        for (Planet planet : solarSystem.getPlanets()) {
+            if (!animationPane.getChildren().contains(planet.getShape())
+                    || !planet.getShape().isVisible()) {
+                continue;
+            }
+            
+            
+            double elapsed = trailElapsedTime.get(planet) + step;
+            double interval = trailSampleIntervals.get(planet);
+            
+            if (elapsed >= interval) {
+                List<double[]> points = trailPoints.get(planet);
+
+                points.add(new double[]{planet.getX(), planet.getY()});
+
+                if (points.size() > MAX_TRAIL_POINTS) {
+                    points.remove(0);
+                }
+
+                elapsed -= interval;
+            }
+            
+            
+            trailElapsedTime.put(planet, elapsed);
+        }
+    }
+
+    /**
+     * Rebuilds every trail line from its saved real positions, using the
+     * current zoom and pane size. Does nothing while trails are hidden.
+     */
+    private void redrawTrails() {
+        if (!trailsVisible.get()) {
+            return;
+        }
+
+        for (Planet planet : solarSystem.getPlanets()) {
+            List<Double> screenPoints = new ArrayList<>();
+
+            for (double[] p : trailPoints.get(planet)) {
+                double[] s = toScreen(p[0], p[1]);
+                screenPoints.add(s[0]);
+                screenPoints.add(s[1]);
+            }
+
+            // finish the line at the planet's current position
+            screenPoints.add(planet.getShape().getCenterX());
+            screenPoints.add(planet.getShape().getCenterY());
+
+            trails.get(planet).getPoints().setAll(screenPoints);
+        }
+    }
+
+    /**
+     * Forgets all saved trail positions (used on reset).
+     */
+    private void clearTrails() {
+        for (Planet planet : solarSystem.getPlanets()) {
+            trailPoints.get(planet).clear();
+            trails.get(planet).getPoints().clear();
+            trailElapsedTime.put(planet, 0.0);
+        }
+        
+        trailFrameCounter = 0;
+    }
+
+    /**
+     * Shows or hides all the planet trails at once.
+     */
+    public void setTrailsVisible(boolean visible) {
+        trailsVisible.set(visible);
+        redrawTrails();
+    }    
     
     /**
      * Creates the planets and adds it to the animation pane
@@ -228,6 +386,24 @@ public class AnimationController {
     }
     
     /**
+     * Assigns all the planet's an initial speed and acceleration
+     */
+    private void initializePlanetsPhysics() {
+        for (Planet planet : solarSystem.getPlanets()) {
+            double orbitalRadius = Math.hypot(
+                    planet.getX() - solarSystem.getSun().getSunX(),
+                    planet.getY() - solarSystem.getSun().getSunY()
+            );
+
+            physics.calculateInitialVelocity(planet, orbitalRadius);
+            planet.saveInitialValues();
+        }
+
+        // Calculate initial gravitational accelerations
+        physics.calculateAccelerations(solarSystem);
+    }
+    
+    /**
      * Starts the planet motion animation
      */
     public void startAnimation() {
@@ -262,6 +438,7 @@ public class AnimationController {
                 while (remainingTime > 0) {
                     double step = Math.min(remainingTime, MAX_STEP);
                     physics.updatePhysics(solarSystem, step);
+                    recordTrailPoints(step);
                     remainingTime -= step;
                 }
                 
@@ -313,6 +490,8 @@ public class AnimationController {
         
         physics.calculateAccelerations(solarSystem);
         
+        clearTrails();
+        updateAllPlanetPositions(); 
         updateAllPlanetPositions();
         
         if (graph != null) {
@@ -360,6 +539,14 @@ public class AnimationController {
      */
     public void setOrbitLinesVisible(boolean visible) {
         orbitLinesVisible.set(visible);
+    }
+    
+    /**
+     * Flags whether Sun gravity is active
+     * @param on 
+     */
+    public void setSunGravity(boolean on) {
+        physics.setSunGravityOn(on);
     }
     
     public SolarSystem getSolarSystem() {
