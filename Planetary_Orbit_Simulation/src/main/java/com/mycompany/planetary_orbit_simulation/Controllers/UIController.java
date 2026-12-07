@@ -113,7 +113,9 @@ public class UIController {
         });
         
         // Show trails checkbox listener
-        //
+        trailsShowCb.selectedProperty().addListener((obs, oldValue, newValue) -> {
+            animationController.setTrailsVisible(newValue);
+        });
         
         // Show orbit lines checkbox listener
         orbitLinesShowCb.selectedProperty().addListener((obs, oldValue, newValue) -> {
