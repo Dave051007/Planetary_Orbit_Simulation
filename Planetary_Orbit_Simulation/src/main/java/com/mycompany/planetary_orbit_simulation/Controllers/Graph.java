@@ -63,7 +63,16 @@ public class Graph {
         
         resetGraph();
 
+        // Calculate the vertical limits of each graph
+       velocityMin = getMinimum(velocitySeries);
+       velocityMax = getMaximum(velocitySeries);
 
+       accelerationMin = getMinimum(accelerationSeries);
+       accelerationMax = getMaximum(accelerationSeries);
+
+       // Create vertical line indicator series
+       velocityLineSeries = createVerticalLineSeries(velocityMin, velocityMax);
+       accelerationLineSeries = createVerticalLineSeries(accelerationMin, accelerationMax);
        
        // Set graph titles
        velocitySeries.setName(null);
@@ -245,5 +254,44 @@ public class Graph {
         return max;
     }
     
-   
+    /**
+    * Updates the vertical marker lines on the velocity and acceleration graphs
+    * to indicate the planet's current simulation time. The marker positions
+    * repeat after each complete orbit and are converted from seconds to hours.
+    * @param simulationTimeSeconds the elapsed simulation time in seconds
+    */
+    public void updateCurrentPosition(double simulationTimeSeconds) {
+        if (orbitalPeriod <= 0 || velocityLineSeries == null
+                || accelerationLineSeries == null) {
+            return;
+        }
+
+        // Repeat the graph after one complete orbit
+        double currentTime = simulationTimeSeconds % orbitalPeriod;
+
+        // Convert simulation time from seconds to hours
+        double timeHours = currentTime / 3600.0;
+
+        // Update velocity Line
+        velocityLineSeries.getData().clear();
+
+        velocityLineSeries.getData().add(
+                new XYChart.Data<>(timeHours, velocityMin)
+        );
+
+        velocityLineSeries.getData().add(
+                new XYChart.Data<>(timeHours, velocityMax)
+        );
+
+        // Update acceleration line
+        accelerationLineSeries.getData().clear();
+
+        accelerationLineSeries.getData().add(
+                new XYChart.Data<>(timeHours, accelerationMin)
+        );
+
+        accelerationLineSeries.getData().add(
+                new XYChart.Data<>(timeHours, accelerationMax)
+        );
+    }
 }
