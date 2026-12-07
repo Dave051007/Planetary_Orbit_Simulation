@@ -251,6 +251,24 @@ public class UIController {
         animationController.getSolarSystem().getSun().getShape().setStroke(Color.WHITE);
         refreshPlanetInfo();
     }
+
+    private void refreshPlanetInfo() {
+        if (selectedPlanet == null) {
+            return;
+        }
+
+        Planet p = selectedPlanet;
+        double dxKm = (p.getX() - p.getSun().getSunX()) / 1000.0;
+        double dyKm = (p.getY() - p.getSun().getSunY()) / 1000.0;
+        double speedKmS = Math.hypot(p.getVx(), p.getVy()) / 1000.0;
+        double accKmS2 = Math.hypot(p.getAx(), p.getAy()) / 1000.0;
+
+        planetNameLbl.setText("Name: " + p.getName());
+        massLbl.setText(String.format("Mass (kg): %.4e", p.getMass()));
+        positionLbl.setText(String.format("Position (x,y) km: (%.3e, %.3e)", dxKm, dyKm));
+        velocityLbl.setText(String.format("Velocity (km/s): %.2f", speedKmS));
+        accelerationLbl.setText(String.format("Acceleration (km/s²): %.3e", accKmS2));
+        distanceSunLbl.setText(String.format("Distance from Sun (km): %.4e", Math.hypot(dxKm, dyKm)));
     }
     
     @FXML
