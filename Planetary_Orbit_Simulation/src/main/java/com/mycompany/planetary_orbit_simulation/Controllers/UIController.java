@@ -218,6 +218,23 @@ public class UIController {
         // Planets are visible by default as well as their orbit lines
         animationController.setPlanetsVisible(planetsShowCb.isSelected());
         animationController.setOrbitLinesVisible(orbitLinesShowCb.isSelected());
+        
+        // Let the labels wrap inside the narrow panel
+        for (Label lbl : new Label[] {planetNameLbl, massLbl, positionLbl,
+                velocityLbl, accelerationLbl, distanceSunLbl}) {
+            lbl.setWrapText(true);
+            lbl.setPrefHeight(Label.USE_COMPUTED_SIZE);  // let height grow with the text
+            lbl.setMinHeight(Label.USE_PREF_SIZE);       // never squash the wrapped lines
+        }
+
+        // Click any planet to show its info
+        for (Planet planet : system.getPlanets()) {
+            planet.getShape().setCursor(Cursor.HAND);
+            planet.getShape().setOnMouseClicked(e -> selectPlanet(planet));
+        }
+
+    }
+    
     private void selectPlanet(Planet planet) {
         clearSelection();
         selectedPlanet = planet;
