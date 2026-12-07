@@ -82,7 +82,10 @@ public class Graph {
        accelerationSeries.setName(planet.getName());
         
        velocityGraph.getData().add(velocitySeries);
+       velocityGraph.getData().add(velocityLineSeries);
+       
        accelerationGraph.getData().add(accelerationSeries);
+       accelerationGraph.getData().add(accelerationLineSeries);
     }
     
         /**
