@@ -205,6 +205,25 @@ public class AnimationController {
     }
 
     /**
+     * Saves each planet's current real position to its trail history.
+     * Keeps only the most recent MAX_TRAIL_POINTS positions.
+     */
+    private void recordTrailPoints() {
+        trailFrameCounter++;
+        if (trailFrameCounter % TRAIL_SAMPLE_EVERY != 0) {
+            return;
+        }
+
+        for (Planet planet : solarSystem.getPlanets()) {
+            List<double[]> points = trailPoints.get(planet);
+            points.add(new double[] {planet.getX(), planet.getY()});
+
+            if (points.size() > MAX_TRAIL_POINTS) {
+                points.remove(0);
+            }
+        }
+    }
+    /**
      * Creates the planets and adds it to the animation pane
      */
     private void initPlanets() {
