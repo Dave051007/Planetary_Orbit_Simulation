@@ -42,6 +42,9 @@ public class Graph {
     public void resetGraph() {
         accelerationGraph.getData().clear();
         velocityGraph.getData().clear();
+        
+        velocityLineSeries = null;
+        accelerationLineSeries = null;
     }
     
   /**
