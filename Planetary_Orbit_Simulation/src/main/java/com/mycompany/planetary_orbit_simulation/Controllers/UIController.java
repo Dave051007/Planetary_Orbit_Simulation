@@ -21,6 +21,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
+import javafx.scene.input.ScrollEvent;
 
 /**
  * 
@@ -82,12 +83,18 @@ public class UIController {
     public void initialize() {
         animationController = new AnimationController(animationAreaPane);
 
-        // Control Bar event handlers
+        // Zoom function
         zoomLbl.textProperty().bind(
                 zoomSlider.valueProperty().asString("Zoom (%.0fx)"));
         
         zoomSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             animationController.setZoom(newValue.doubleValue());
+        });
+        
+        zoomSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
+            double zoomValue = newValue.doubleValue();
+            animationController.setZoom(zoomValue);
+            zoomLbl.setText(String.format("%.1fx", zoomValue));
         });
         
         // Animation speed function
@@ -381,5 +388,12 @@ public class UIController {
     @FXML
     void displayCustomPlanetSettings(ActionEvent event) {
         // change right side to customization panel
+    }
+    
+    
+    @FXML
+    void mouseWheelZoom(ScrollEvent event) {
+        double newZoom = animationController.mouseWheelZoom(event.getDeltaY(), zoomSlider.getValue());
+        zoomSlider.setValue(newZoom);
     }
 }

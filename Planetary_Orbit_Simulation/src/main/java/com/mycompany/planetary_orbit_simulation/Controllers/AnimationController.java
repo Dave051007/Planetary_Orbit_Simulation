@@ -525,6 +525,25 @@ public class AnimationController {
     }
     
     /**
+    * Changes the zoom using the mouse wheel.
+    * Scrolling up zooms in, while scrolling down zooms out.
+    * @param scrollAmount the vertical scroll amount
+    * @param currentZoom the current zoom 
+    * @return the new zoom 
+    */
+    public double mouseWheelZoom(double scrollAmount, double currentZoom) {
+        double zoomFactor = 1.1;
+
+        if (scrollAmount > 0) {
+            currentZoom *= zoomFactor;
+        } else if (scrollAmount < 0) {
+            currentZoom /= zoomFactor;
+        }
+
+        return Math.max(1.0, Math.min(100.0, currentZoom));
+    }
+    
+    /**
      * Shows or hides all the planets (not the Sun) at once.
      */
     public void setPlanetsVisible(boolean visible) {
