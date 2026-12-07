@@ -66,6 +66,10 @@ public class UIController {
     
     // Orbit Line Legend
     @FXML private VBox orbitLegendBox;
+    // Graphs
+    @FXML private LineChart<Number, Number> accelerationGraph;
+    @FXML private LineChart<Number, Number> velocityGraph;
+    @FXML private Label planetNameLabelGraph;
     
     private AnimationController animationController;
     private Planet selectedPlanet;
@@ -89,6 +93,30 @@ public class UIController {
         speedSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             animationController.setAnimationSpeed((double) newValue);
         }); 
+        
+        // Graph
+        physics = new Physics();
+        
+        graph = new Graph(
+                velocityGraph,
+                accelerationGraph
+        );
+        
+        animationController.setGraph(graph);
+        
+        SolarSystem solarSystem = animationController.getSolarSystem();
+        
+        for (Planet planet : solarSystem.getPlanets()) {
+            double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
+            
+            planet.getShape().setOnMouseClicked(event -> {
+                graph.displayGraph(planet, orbitalPeriod);
+                
+                planetNameLabelGraph.setText(planet.getName());
+                
+                graph.updateCurrentPosition(animationController.getSimulationTime());
+            });
+        }   
         
         minBtn.setOnAction(e -> {
             if (zoomSlider.getValue() > zoomSlider.getMin()) {
@@ -346,7 +374,7 @@ public class UIController {
     
     @FXML
     void resetAnimation(ActionEvent event) {
-        animationController.resetAnimation();
+        animationController.resetAnimation(planetNameLabelGraph);
         pauseBtn.setDisable(true);
         startBtn.setDisable(false);
         resetBtn.setDisable(true);
