@@ -2,9 +2,13 @@ package com.mycompany.planetary_orbit_simulation.Controllers;
 
 import com.mycompany.planetary_orbit_simulation.Data_Model.Planet;
 import com.mycompany.planetary_orbit_simulation.Data_Model.SolarSystem;
+import com.mycompany.planetary_orbit_simulation.Data_Model.Sun;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -12,7 +16,9 @@ import javafx.scene.control.Slider;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
+import javafx.util.Duration;
 
 /**
  * 
@@ -62,6 +68,8 @@ public class UIController {
     @FXML private VBox orbitLegendBox;
     
     private AnimationController animationController;
+    private Planet selectedPlanet;
+    private boolean sunSelected = false;    
 
     public void initialize() {
         animationController = new AnimationController(animationAreaPane);
@@ -210,6 +218,22 @@ public class UIController {
         // Planets are visible by default as well as their orbit lines
         animationController.setPlanetsVisible(planetsShowCb.isSelected());
         animationController.setOrbitLinesVisible(orbitLinesShowCb.isSelected());
+    private void selectPlanet(Planet planet) {
+        clearSelection();
+        selectedPlanet = planet;
+        if (selectedPlanet != null) {
+            selectedPlanet.getShape().setStroke(Color.WHITE);
+        }
+        
+        refreshPlanetInfo();
+    }
+
+    private void selectSun() {
+        clearSelection();
+        sunSelected = true;
+        animationController.getSolarSystem().getSun().getShape().setStroke(Color.WHITE);
+        refreshPlanetInfo();
+    }
     }
     
     @FXML
