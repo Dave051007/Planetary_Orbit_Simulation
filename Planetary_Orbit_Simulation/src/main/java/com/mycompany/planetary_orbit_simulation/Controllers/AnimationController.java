@@ -86,6 +86,7 @@ public class AnimationController {
         
         initSun();
         initOrbits();
+        initTrails();
         initPlanets();
     }
     
@@ -141,6 +142,8 @@ public class AnimationController {
         for (Planet planet : solarSystem.getPlanets()) {
             updatePlanetPosition(planet);
         }
+        
+        redrawTrails();
     }
     
     /**
@@ -202,6 +205,30 @@ public class AnimationController {
             sunX + dx / realDistance * screenDistance,
             sunY + dy / realDistance * screenDistance
         };
+    }
+
+    /**
+     * Creates an empty trail line for every planet and adds it to the
+     * animation pane. A trail shows only when trails are on, its planet
+     * is in the pane, and the planets are shown.
+     */
+    private void initTrails() {
+        for (Planet planet : solarSystem.getPlanets()) {
+            Polyline trail = new Polyline();
+            trail.setFill(null);
+            trail.setStroke(planet.getColor().deriveColor(0, 1, 1, 0.9));
+            trail.setStrokeWidth(1.5);
+            trail.setMouseTransparent(true);
+            trail.setManaged(false);
+            trail.visibleProperty().bind(
+                    trailsVisible
+                    .and(planet.getShape().parentProperty().isNotNull())
+                    .and(planet.getShape().visibleProperty()));
+
+            trails.put(planet, trail);
+            trailPoints.put(planet, new ArrayList<>());
+            animationPane.getChildren().add(trail);
+        }
     }
 
     /**
