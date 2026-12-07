@@ -40,9 +40,9 @@ public class SolarSystem {
         planets.add(new Planet("Jupiter", 1.8982e27,
                 7.785e11, 0, 12, Color.SIENNA, "jupiter.png"));
 
-        // Saturn
+        // Saturn (due to its ring its radius must be bigger for image formatting)
         planets.add(new Planet("Saturn", 5.6834e26,
-                1.434e12, 0, 10, Color.PERU, "saturn.png"));
+                1.434e12, 0, 19, Color.PERU, "saturn.png"));
 
         // Uranus
         planets.add(new Planet("Uranus", 8.6810e25,
