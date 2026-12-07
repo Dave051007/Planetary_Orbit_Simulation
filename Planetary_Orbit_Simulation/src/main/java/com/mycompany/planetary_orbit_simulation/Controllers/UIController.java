@@ -1,5 +1,6 @@
 package com.mycompany.planetary_orbit_simulation.Controllers;
 
+import com.mycompany.planetary_orbit_simulation.Data_Model.Physics;
 import com.mycompany.planetary_orbit_simulation.Data_Model.Planet;
 import com.mycompany.planetary_orbit_simulation.Data_Model.SolarSystem;
 import com.mycompany.planetary_orbit_simulation.Data_Model.Sun;
@@ -9,6 +10,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
+import javafx.scene.chart.LineChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -72,6 +74,8 @@ public class UIController {
     @FXML private Label planetNameLabelGraph;
     
     private AnimationController animationController;
+    private Graph graph;
+    private Physics physics;
     private Planet selectedPlanet;
     private boolean sunSelected = false;    
 
@@ -103,20 +107,6 @@ public class UIController {
         );
         
         animationController.setGraph(graph);
-        
-        SolarSystem solarSystem = animationController.getSolarSystem();
-        
-        for (Planet planet : solarSystem.getPlanets()) {
-            double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
-            
-            planet.getShape().setOnMouseClicked(event -> {
-                graph.displayGraph(planet, orbitalPeriod);
-                
-                planetNameLabelGraph.setText(planet.getName());
-                
-                graph.updateCurrentPosition(animationController.getSimulationTime());
-            });
-        }   
         
         minBtn.setOnAction(e -> {
             if (zoomSlider.getValue() > zoomSlider.getMin()) {
@@ -258,9 +248,17 @@ public class UIController {
         }
 
         // Click any planet to show its info
+        // Click any planet to show its info and its graphs
         for (Planet planet : system.getPlanets()) {
+            double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
+
             planet.getShape().setCursor(Cursor.HAND);
-            planet.getShape().setOnMouseClicked(e -> selectPlanet(planet));
+            planet.getShape().setOnMouseClicked(e -> {
+                selectPlanet(planet);
+                graph.displayGraph(planet, orbitalPeriod);
+                planetNameLabelGraph.setText(planet.getName());
+                graph.updateCurrentPosition(animationController.getSimulationTime());
+            });
         }
 
         // Click the Sun to show its info
@@ -378,5 +376,10 @@ public class UIController {
         pauseBtn.setDisable(true);
         startBtn.setDisable(false);
         resetBtn.setDisable(true);
+    }
+    
+    @FXML
+    void displayCustomPlanetSettings(ActionEvent event) {
+        // change right side to customization panel
     }
 }
