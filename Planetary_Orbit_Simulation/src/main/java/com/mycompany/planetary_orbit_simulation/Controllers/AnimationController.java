@@ -17,6 +17,7 @@ import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -33,9 +34,9 @@ public class AnimationController {
     private static final double MAX_ORBIT = 4.495e12;   // Neptune's distance (m)
     private static final double MAX_PIXELS = 280;       // how far Neptune is drawn from the Sun
 
-    private static final double MAX_STEP = 3600;
+    private static final double MAX_STEP = 3600;    // 1hr
     private double TIME_SCALE = 864000;     // 1 second = 864000 simulation seconds
-    private final double INITIAL_TIME_SCALE = 864000;
+    private final double INITIAL_TIME_SCALE = 864000;   
     private double simulationTime = 0;
 
     private Physics physics;
@@ -52,6 +53,8 @@ public class AnimationController {
     private AnimationTimer timer;
     private long previousTime;
     private boolean isRunning;
+    
+    private Graph graph;
     
     public AnimationController(Pane animationPane) {
         this.animationPane = animationPane;
@@ -263,6 +266,10 @@ public class AnimationController {
                 }
                 
                 updateAllPlanetPositions();
+                
+                if (graph != null) {
+                    graph.updateCurrentPosition(simulationTime);
+                }
             }
         };
 
@@ -278,6 +285,7 @@ public class AnimationController {
             pauseBtn.setText("▶Resume");
             isRunning = false;
         } else {
+            previousTime = 0;
             timer.start();
             pauseBtn.setText("◼Pause");
             isRunning = true;
@@ -287,7 +295,7 @@ public class AnimationController {
     /**
      * Stops animation and resets all planets' parameters
      */
-    public void resetAnimation() {
+    public void resetAnimation(Label planetName) {
         timer.stop();
         isRunning = false;
         simulationTime = 0;
@@ -305,7 +313,13 @@ public class AnimationController {
         
         physics.calculateAccelerations(solarSystem);
         
-        updateAllPlanetPositions(); 
+        updateAllPlanetPositions();
+        
+        if (graph != null) {
+            graph.updateCurrentPosition(simulationTime);
+            graph.resetGraph();
+            planetName.setText("");
+        }
         
         previousTime = 0;
     }
@@ -354,5 +368,9 @@ public class AnimationController {
 
     public double getSimulationTime() {
         return simulationTime;
+    }
+
+    public void setGraph(Graph graph) {
+        this.graph = graph;
     }
 }
