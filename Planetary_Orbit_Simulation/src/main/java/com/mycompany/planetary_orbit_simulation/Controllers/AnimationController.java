@@ -276,6 +276,26 @@ public class AnimationController {
             trails.get(planet).getPoints().setAll(screenPoints);
         }
     }
+
+    /**
+     * Forgets all saved trail positions (used on reset).
+     */
+    private void clearTrails() {
+        for (Planet planet : solarSystem.getPlanets()) {
+            trailPoints.get(planet).clear();
+            trails.get(planet).getPoints().clear();
+        }
+        trailFrameCounter = 0;
+    }
+
+    /**
+     * Shows or hides all the planet trails at once.
+     */
+    public void setTrailsVisible(boolean visible) {
+        trailsVisible.set(visible);
+        redrawTrails();
+    }    
+    
     /**
      * Creates the planets and adds it to the animation pane
      */
