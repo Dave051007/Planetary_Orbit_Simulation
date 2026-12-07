@@ -250,6 +250,32 @@ public class AnimationController {
             }
         }
     }
+
+    /**
+     * Rebuilds every trail line from its saved real positions, using the
+     * current zoom and pane size. Does nothing while trails are hidden.
+     */
+    private void redrawTrails() {
+        if (!trailsVisible.get()) {
+            return;
+        }
+
+        for (Planet planet : solarSystem.getPlanets()) {
+            List<Double> screenPoints = new ArrayList<>();
+
+            for (double[] p : trailPoints.get(planet)) {
+                double[] s = toScreen(p[0], p[1]);
+                screenPoints.add(s[0]);
+                screenPoints.add(s[1]);
+            }
+
+            // finish the line at the planet's current position
+            screenPoints.add(planet.getShape().getCenterX());
+            screenPoints.add(planet.getShape().getCenterY());
+
+            trails.get(planet).getPoints().setAll(screenPoints);
+        }
+    }
     /**
      * Creates the planets and adds it to the animation pane
      */
