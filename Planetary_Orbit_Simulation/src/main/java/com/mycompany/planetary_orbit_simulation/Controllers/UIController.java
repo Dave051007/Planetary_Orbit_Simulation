@@ -500,6 +500,21 @@ public class UIController {
     }
     
     @FXML
+    private void toggleBackgroundMusic() {
+        if (backgroundMusic == null) {
+            return;
+        }
+
+        if (backgroundMusic.getStatus() == MediaPlayer.Status.PLAYING) {
+            backgroundMusic.pause();
+            musicBtn.setText("♫ Music: Off");
+        } else {
+            backgroundMusic.play();
+            musicBtn.setText("♫ Music: On");
+        }
+    }
+
+    @FXML
     void displayCustomPlanetSettings(ActionEvent event) {
         // change right side to customization panel
     }
