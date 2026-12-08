@@ -18,6 +18,7 @@ import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleDoubleProperty;
+import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
@@ -57,6 +58,9 @@ public class AnimationController {
     private final Map<Planet, Double> trailSampleIntervals = new HashMap<>();
     
     private final DoubleProperty zoom = new SimpleDoubleProperty(1.0);
+    private final DoubleProperty panX = new SimpleDoubleProperty(0);   // view offset from centre
+    private final DoubleProperty panY = new SimpleDoubleProperty(0);
+    private double dragStartX, dragStartY, panStartX, panStartY;
     private double sunBaseRadius;     // the Sun's size at 1x zoom
     
     private boolean namesVisible = false;
@@ -92,6 +96,7 @@ public class AnimationController {
         initializePlanetsPhysics();
         
         initSun();
+        initPanning(); 
         initOrbits();
         initTrails();
         initPlanets();
@@ -159,8 +164,8 @@ public class AnimationController {
     private void initSun() {
         Circle sunShape = solarSystem.getSun().getShape();
         
-        sunShape.centerXProperty().bind(animationPane.widthProperty().divide(2));
-        sunShape.centerYProperty().bind(animationPane.heightProperty().divide(2));
+        sunShape.centerXProperty().bind(animationPane.widthProperty().divide(2).add(panX));
+        sunShape.centerYProperty().bind(animationPane.heightProperty().divide(2).add(panY));
         
         animationPane.getChildren().add(sunShape);
     }
@@ -543,6 +548,47 @@ public class AnimationController {
 
         return Math.max(1.0, Math.min(100.0, currentZoom));
     }
+    
+    /**
+    * Lets the user drag the animation pane with the mouse to move the view.
+    * Double-clicking empty space puts the view back in the centre.
+    */
+    private void initPanning() {
+        animationPane.setCursor(Cursor.OPEN_HAND);
+        
+        animationPane.setOnMousePressed(e -> {
+            dragStartX = e.getSceneX();
+            dragStartY = e.getSceneY();
+            panStartX = panX.get();
+            panStartY = panY.get();
+            animationPane.setCursor(Cursor.CLOSED_HAND);
+        });
+
+        animationPane.setOnMouseDragged(e -> {
+           double maxX = animationPane.getWidth() / 2;    // keep the Sun from leaving the pane
+           double maxY = animationPane.getHeight() / 2;
+
+           panX.set(Math.max(-maxX, Math.min(maxX, panStartX + e.getSceneX() - dragStartX)));
+           panY.set(Math.max(-maxY, Math.min(maxY, panStartY + e.getSceneY() - dragStartY)));
+           updateAllPlanetPositions();
+        });
+        
+        animationPane.setOnMouseReleased(e -> animationPane.setCursor(Cursor.OPEN_HAND));
+
+        animationPane.setOnMouseClicked(e -> {
+            if (e.getClickCount() == 2 && e.getTarget() == animationPane) {
+                resetView();
+            }
+        });
+    }
+
+    /** Puts the view back in the centre.
+    */
+   public void resetView() {
+       panX.set(0);
+       panY.set(0);
+       updateAllPlanetPositions();
+   }
     
     /**
      * Shows or hides all the planets (not the Sun) at once.
