@@ -103,10 +103,10 @@
                                     <Label text="Planet Name" />
                                     <TextField fx:id="customName" />
                                     <Label text="Distance" />
-                                    <Slider fx:id="customDistanceSlider" />
+                                    <Slider fx:id="customDistanceSlider" max="4.495E12" min="5.79E10" />
                                     <Label fx:id="customDistanceLbl" prefHeight="18.0" prefWidth="89.0" />
                                     <Label text="Radius" />
-                                    <Slider fx:id="customRadiusSlider" />
+                                    <Slider fx:id="customRadiusSlider" max="7.0" min="3.0" />
                                     <Label fx:id="customRadiusLabel" prefHeight="18.0" prefWidth="100.0" />
                                     <HBox prefHeight="45.0" prefWidth="175.0" spacing="10.0">
                                        <children>

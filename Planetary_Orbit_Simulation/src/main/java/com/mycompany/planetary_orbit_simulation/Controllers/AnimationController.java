@@ -29,9 +29,9 @@ import javafx.scene.text.Text;
 
 
 /**
- *
- * @author Admin
- */
+*
+* @author Admin
+*/
 public class AnimationController {
     private double SCALE =  1e9;           // 1 pixel = 1 * 10^9 m (temporary)
     private static final double MAX_ORBIT = 4.495e12;   // Neptune's distance (m)
@@ -43,7 +43,7 @@ public class AnimationController {
     private double simulationTime = 0;
 
     private Physics physics;
-    
+
     private final Pane animationPane;
     private final SolarSystem solarSystem;
     private final BooleanProperty orbitLinesVisible = new SimpleBooleanProperty(true);
@@ -55,32 +55,32 @@ public class AnimationController {
     private int trailFrameCounter = 0;
     private final Map<Planet, Double> trailElapsedTime = new HashMap<>();
     private final Map<Planet, Double> trailSampleIntervals = new HashMap<>();
-    
+
     private final DoubleProperty zoom = new SimpleDoubleProperty(1.0);
     private double sunBaseRadius;     // the Sun's size at 1x zoom
-    
+
     private boolean namesVisible = false;
     private final Map<Planet, Text> nameTexts = new HashMap<>();
-    
+
     private AnimationTimer timer;
     private long previousTime;
     private boolean isRunning;
-    
+
     private Graph graph;
-    
+
     public AnimationController(Pane animationPane) {
         this.animationPane = animationPane;
         this.solarSystem = new SolarSystem(new Sun(0, 0, 18.0, "sun.png"));
         sunBaseRadius = solarSystem.getSun().getShape().getRadius();
-        
+
         physics = new Physics();
-        
+
         // Cut off anything drawn outside the animation area (needed when zoomed in)
         Rectangle clip = new Rectangle();
         clip.widthProperty().bind(animationPane.widthProperty());
         clip.heightProperty().bind(animationPane.heightProperty());
         animationPane.setClip(clip);
-        
+
         animationPane.widthProperty().addListener((obs, oldValue, newValue) -> {
             updateAllPlanetPositions();
         });
@@ -88,15 +88,15 @@ public class AnimationController {
         animationPane.heightProperty().addListener((obs, oldValue, newValue) -> {
             updateAllPlanetPositions();
         });
-        
+
         initializePlanetsPhysics();
-        
+
         initSun();
         initOrbits();
         initTrails();
         initPlanets();
     }
-    
+
      /**
      * Calculates the maximum available screen distance.
      */
@@ -106,7 +106,7 @@ public class AnimationController {
                          animationPane.getHeight()) / 2 - 20, 0
         ) * zoom.get();
     }
-    
+
     /**
      * Converts the planet's position into its JavaFX position. 
      * (real life position -> position in animation pane)
@@ -144,27 +144,27 @@ public class AnimationController {
         planetShape.setCenterX(screenX);
         planetShape.setCenterY(screenY);
     }
-    
+
     private void updateAllPlanetPositions() {
         for (Planet planet : solarSystem.getPlanets()) {
             updatePlanetPosition(planet);
         }
-        
+
         redrawTrails();
     }
-    
+
     /**
      * Creates a sun and adds it to the animation pane
      */
     private void initSun() {
         Circle sunShape = solarSystem.getSun().getShape();
-        
+
         sunShape.centerXProperty().bind(animationPane.widthProperty().divide(2));
         sunShape.centerYProperty().bind(animationPane.heightProperty().divide(2));
-        
+
         animationPane.getChildren().add(sunShape);
     }
-    
+
     /**
     * Creates an orbit for every planet and adds it to the animation pane
     */
@@ -189,7 +189,7 @@ public class AnimationController {
             animationPane.getChildren().add(orbit);
         }
     }
-    
+
     /**
      * Converts a real-world position (meters) into a position in the
      * animation pane, using the same scaling as the planets.
@@ -234,12 +234,12 @@ public class AnimationController {
 
             trails.put(planet, trail);
             trailPoints.put(planet, new ArrayList<>());
-            
+
             trailElapsedTime.put(planet, 0.0);
-            
+
             double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
             trailSampleIntervals.put(planet, orbitalPeriod / MAX_TRAIL_POINTS);
-            
+
             animationPane.getChildren().add(trail);
         }
     }
@@ -264,11 +264,11 @@ public class AnimationController {
                     || !planet.getShape().isVisible()) {
                 continue;
             }
-            
-            
+
+
             double elapsed = trailElapsedTime.get(planet) + step;
             double interval = trailSampleIntervals.get(planet);
-            
+
             if (elapsed >= interval) {
                 List<double[]> points = trailPoints.get(planet);
 
@@ -280,8 +280,8 @@ public class AnimationController {
 
                 elapsed -= interval;
             }
-            
-            
+
+
             trailElapsedTime.put(planet, elapsed);
         }
     }
@@ -321,7 +321,7 @@ public class AnimationController {
             trails.get(planet).getPoints().clear();
             trailElapsedTime.put(planet, 0.0);
         }
-        
+
         trailFrameCounter = 0;
     }
 
@@ -332,7 +332,7 @@ public class AnimationController {
         trailsVisible.set(visible);
         redrawTrails();
     }    
-    
+
     /**
      * Creates the planets and adds it to the animation pane
      */
@@ -353,7 +353,7 @@ public class AnimationController {
             animationPane.getChildren().add(nameText);
         }
     }
-    
+
     /**
      * Make planets names visible
      */
@@ -367,7 +367,7 @@ public class AnimationController {
                     && entry.getKey().getShape().isVisible());
     }
 }
-    
+
     /**
      * Makes a body of the solar system(e.g. Sun, planets) visible in the 
      * animation pane
@@ -382,10 +382,10 @@ public class AnimationController {
         } else {
             animationPane.getChildren().remove(bodyShape);
         }
-        
+
         setNamesVisible(namesVisible);
     }
-    
+
     /**
      * Assigns all the planet's an initial speed and acceleration
      */
@@ -403,7 +403,7 @@ public class AnimationController {
         // Calculate initial gravitational accelerations
         physics.calculateAccelerations(solarSystem);
     }
-    
+
     /**
      * Starts the planet motion animation
      */
@@ -411,10 +411,10 @@ public class AnimationController {
         if (timer != null) {
             timer.stop();
         }
-        
+
         isRunning = true;
         previousTime = 0;
-        
+
         timer = new AnimationTimer() {
 
             @Override
@@ -431,9 +431,9 @@ public class AnimationController {
                 elapsed = Math.min(elapsed, 0.05);
 
                 double dt = elapsed * TIME_SCALE;
-                
+
                 simulationTime += dt;
-                
+
                 double remainingTime = dt;
 
                 while (remainingTime > 0) {
@@ -442,9 +442,9 @@ public class AnimationController {
                     recordTrailPoints(step);
                     remainingTime -= step;
                 }
-                
+
                 updateAllPlanetPositions();
-                
+
                 if (graph != null) {
                     graph.updateCurrentPosition(simulationTime);
                 }
@@ -453,7 +453,7 @@ public class AnimationController {
 
         timer.start();
     }
-    
+
     /**
      * Stops the animation. After stopping, clicking again will resume animation
      */
@@ -469,7 +469,7 @@ public class AnimationController {
             isRunning = true;
         }
     }
-    
+
     /**
      * Stops animation and resets all planets' parameters
      */
@@ -477,10 +477,10 @@ public class AnimationController {
         timer.stop();
         isRunning = false;
         simulationTime = 0;
-        
+
         for (Planet planet : solarSystem.getPlanets()) {
             planet.resetPosition();
-            
+
             double orbitalRadius = Math.hypot(
                 planet.getX() - solarSystem.getSun().getSunX(),
                 planet.getY() - solarSystem.getSun().getSunY()
@@ -488,26 +488,26 @@ public class AnimationController {
 
             physics.calculateInitialVelocity(planet, orbitalRadius);
         }
-        
+
         physics.calculateAccelerations(solarSystem);
-        
+
         clearTrails();
         updateAllPlanetPositions(); 
         updateAllPlanetPositions();
-        
+
         if (graph != null) {
             graph.updateCurrentPosition(simulationTime);
             graph.resetGraph();
             planetName.setText("");
         }
-        
+
         previousTime = 0;
     }
-    
+
     public void setAnimationSpeed(double speed) {
         TIME_SCALE = INITIAL_TIME_SCALE * speed;
     }
-    
+
      /**
      * Zooms the view, centered on the Sun.
      * Distances scale linearly with zoom, body sizes with its square root.
@@ -524,7 +524,7 @@ public class AnimationController {
 
         updateAllPlanetPositions();   // also works while paused
     }
-    
+
     /**
     * Changes the zoom using the mouse wheel.
     * Scrolling up zooms in, while scrolling down zooms out.
@@ -543,7 +543,7 @@ public class AnimationController {
 
         return Math.max(1.0, Math.min(100.0, currentZoom));
     }
-    
+
     /**
      * Shows or hides all the planets (not the Sun) at once.
      */
@@ -560,7 +560,7 @@ public class AnimationController {
     public void setOrbitLinesVisible(boolean visible) {
         orbitLinesVisible.set(visible);
     }
-    
+
     /**
      * Flags whether Sun gravity is active
      * @param on 
@@ -568,7 +568,7 @@ public class AnimationController {
     public void setSunGravity(boolean on) {
         physics.setSunGravityOn(on);
     }
-    
+
     public SolarSystem getSolarSystem() {
         return solarSystem;
     }
@@ -580,8 +580,110 @@ public class AnimationController {
     public void setGraph(Graph graph) {
         this.graph = graph;
     }
-    
+
     public boolean isRunning() {
         return isRunning;
+    }
+
+    /**
+    * Adds a custom planet to the solar system and initializes its orbital
+    * properties, trail, visual representation, and name label.
+    **/
+    public void addCustomPlanet(Planet planet) {
+        solarSystem.addPlanet(planet);
+        double distance = Math.hypot(planet.getX(), planet.getY());
+        physics.calculateInitialVelocity(planet, distance);
+        planet.saveInitialValues();
+
+        physics.calculateAccelerations(solarSystem);
+
+        // add the trail
+        Polyline trail = new Polyline();
+
+        trail.setFill(null);
+        trail.setStroke(planet.getColor());
+        trail.setStrokeWidth(1.5);
+        trail.setMouseTransparent(true);
+        trail.setManaged(false);
+
+        trail.visibleProperty().bind(
+                trailsVisible
+                .and(planet.getShape().parentProperty().isNotNull())
+                .and(planet.getShape().visibleProperty())
+        );
+
+        trails.put(planet, trail);
+        trailPoints.put(planet, new ArrayList<>());
+        trailElapsedTime.put(planet, 0.0);
+
+        double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
+
+        trailSampleIntervals.put(planet, orbitalPeriod / MAX_TRAIL_POINTS);
+
+        animationPane.getChildren().add(trail);
+
+        planet.getShape().setManaged(false);
+        updatePlanetPosition(planet);
+
+        animationPane.getChildren().add(planet.getShape());
+
+        // add planet name
+        Text nameText = new Text(planet.getName());
+
+        nameText.setMouseTransparent(true);
+        nameText.setManaged(false);
+        nameText.setFill(Color.web("#e6ebf8"));
+        nameText.setVisible(namesVisible);
+
+        nameText.xProperty().bind(planet.getShape().centerXProperty()
+                        .add(planet.getShape().radiusProperty())
+                        .add(4)
+        );
+
+        nameText.yProperty().bind(planet.getShape().centerYProperty()
+                        .subtract(planet.getShape().radiusProperty())
+                        .subtract(2)
+        );
+
+        nameTexts.put(planet, nameText);
+        animationPane.getChildren().add(nameText);
+    }
+
+
+    /**
+    * Removes a custom planet from the solar system and its visual components
+    * from the animation pane.
+    **/
+    public void removeCustomPlanet(Planet planet) {
+        // Removes planet from pane
+        animationPane.getChildren().remove(planet.getShape());
+
+        // Removes trail
+        Polyline trail = trails.remove(planet);
+
+        if (trail != null) {
+            trail.visibleProperty().unbind();
+            animationPane.getChildren().remove(trail);
+        }
+
+        trailPoints.remove(planet);
+        trailElapsedTime.remove(planet);
+        trailSampleIntervals.remove(planet);
+
+        // Remove planet name
+        Text nameText = nameTexts.remove(planet);
+
+        if (nameText != null) {
+            nameText.xProperty().unbind();
+            nameText.yProperty().unbind();
+
+            animationPane.getChildren().remove(nameText);
+        }
+
+        // Remove from solar system
+        solarSystem.removePlanet(planet);
+
+        // Recalculate acceleration
+        physics.calculateAccelerations(solarSystem);
     }
 }

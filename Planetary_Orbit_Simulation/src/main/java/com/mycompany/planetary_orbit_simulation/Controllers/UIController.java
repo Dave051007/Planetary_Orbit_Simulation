@@ -81,6 +81,7 @@ public class UIController {
     @FXML private Circle colorPurple;
     @FXML private Circle colorYellow;
     @FXML private Button addButton;
+    @FXML private Button removeButton;
     @FXML private Label customDistanceLbl;
     @FXML private Slider customDistanceSlider;
     @FXML private TextField customName;
@@ -105,6 +106,9 @@ public class UIController {
     private AnimationController animationController;
     private Graph graph;
     private Physics physics;
+    private CustomPlanetController customPlanetController;
+    
+    private Color selectedCustomColor = Color.BLUE;
     private Planet selectedPlanet;
     private boolean sunSelected = false;  
     private boolean graphsLocked = false;
@@ -113,6 +117,32 @@ public class UIController {
         addStarBackground();
         animationController = new AnimationController(animationAreaPane);
 
+        // Custom planet code
+        customPlanetController = new CustomPlanetController(
+            animationController.getSolarSystem(),
+            animationController,
+            customPlanetsList,
+            addButton,
+            removeButton
+        );
+        
+        selectedCustomColor = (Color) colorBlue.getFill();
+        colorBlue.setOnMouseClicked(e ->
+                selectedCustomColor = (Color) colorBlue.getFill()
+        );
+
+        colorOrange.setOnMouseClicked(e ->
+                selectedCustomColor = (Color) colorOrange.getFill()
+        );
+
+        colorPurple.setOnMouseClicked(e ->
+                selectedCustomColor = (Color) colorPurple.getFill()
+        );
+
+        colorYellow.setOnMouseClicked(e ->
+                selectedCustomColor = (Color) colorYellow.getFill()
+        );
+        
         // Zoom function
         zoomLbl.textProperty().bind(
                 zoomSlider.valueProperty().asString("Zoom (%.0fx)"));
@@ -521,12 +551,62 @@ public class UIController {
     
     @FXML
     void addCustomPlanet(ActionEvent event) {
+        String name = customName.getText().trim();
 
+        double distance = customDistanceSlider.getValue();
+        double radius = customRadiusSlider.getValue();
+
+        boolean added = customPlanetController.addPlanet(
+                name,
+                distance,
+                radius,
+                selectedCustomColor
+        );
+
+        if (!added) {
+            return;
+        }
+
+        // Get the newly added planet
+        Planet planet = animationController.getSolarSystem().getPlanet(name);
+
+        // Allow clicking the custom planet
+        planet.getShape().setCursor(Cursor.HAND);
+
+        // Graphs
+        planet.getShape().setOnMouseClicked(e -> {
+            selectPlanet(planet);
+
+            if (graphsLocked) {
+                graph.resetGraph();
+                return;
+            }
+
+            double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
+            graph.displayGraph(planet, orbitalPeriod);
+            planetNameLabelGraph.setText(planet.getName());
+            graph.updateCurrentPosition(
+                    animationController.getSimulationTime()
+            );
+        });
+
+        customName.clear();
     }
     
     @FXML
     void removeCustomPlanet(ActionEvent event) {
-        
+        Planet removedPlanet = customPlanetController.removeLastPlanet();
+
+        if (removedPlanet == null) {
+            return;
+        }
+
+        // Clear selection if the removed planet was selected
+        if (selectedPlanet == removedPlanet) {
+            clearSelection();
+            graph.resetGraph();
+            planetNameLabelGraph.setText("");
+        }
     }
     
     @FXML
