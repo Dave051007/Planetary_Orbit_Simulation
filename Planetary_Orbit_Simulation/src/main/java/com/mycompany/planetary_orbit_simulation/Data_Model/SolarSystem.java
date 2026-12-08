@@ -22,7 +22,7 @@ public class SolarSystem {
         
         // Mercury
         planets.add(new Planet("Mercury", 3.3011e23,
-                5.79e10, 0, 3, Color.GRAY, "mercury.png"));
+                5.79e10, 0, 3, Color.LIGHTGRAY, "mercury.png"));
 
         // Venus
         planets.add(new Planet("Venus", 4.8675e24,
@@ -30,7 +30,7 @@ public class SolarSystem {
 
         // Earth
         planets.add(new Planet("Earth", 5.972e24,
-                1.496e11, 0, 5, Color.BLUE, "earth.png"));
+                1.496e11, 0, 5, Color.DODGERBLUE, "earth.png"));
 
         // Mars
         planets.add(new Planet("Mars", 6.4171e23,
@@ -50,7 +50,7 @@ public class SolarSystem {
 
         // Neptune
         planets.add(new Planet("Neptune", 1.02413e26,
-                4.495e12, 0, 6, Color.DARKBLUE, "neptune.png"));
+                4.495e12, 0, 6, Color.ROYALBLUE, "neptune.png"));
         
         for (Planet planet : planets) {
             planet.setSun(sun);
