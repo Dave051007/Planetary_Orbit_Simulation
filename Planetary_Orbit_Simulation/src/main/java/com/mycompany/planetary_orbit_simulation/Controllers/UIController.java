@@ -77,8 +77,10 @@ public class UIController {
     private AnimationController animationController;
     private Graph graph;
     private Physics physics;
+    
     private Planet selectedPlanet;
     private boolean sunSelected = false;    
+    private boolean graphsLocked = false;
 
     public void initialize() {
         animationController = new AnimationController(animationAreaPane);
@@ -155,6 +157,18 @@ public class UIController {
             );
             
             animationController.setSunGravity(newValue);
+            
+            if (graphsLocked) {
+                return;
+            }
+            
+            // Before starting or while paused: graphs can be enabled/disabled
+            // During animation: unchecking the Sun locks the graphs
+            if (!newValue && animationController.isRunning()) {
+                graphsLocked = true;
+            }
+            
+            graph.setGraphsEnabled(newValue);
         });
 
         mercuryCb.selectedProperty().addListener((obs, oldValue, newValue) -> {
@@ -367,6 +381,13 @@ public class UIController {
     @FXML
     void startMotion(ActionEvent event) { 
         animationController.startAnimation();
+    
+        // checks whether the Sun is unchecked
+        if (!sunCb.isSelected()) {
+            graphsLocked = true;
+            graph.setGraphsEnabled(false);
+        }
+
         pauseBtn.setDisable(false);
         startBtn.setDisable(true);
         resetBtn.setDisable(false);
@@ -375,6 +396,13 @@ public class UIController {
     @FXML
     void pauseAnimation(ActionEvent event) {
         animationController.pauseAnimation(pauseBtn);
+        
+        // if the animation has resumed while the Sun is unchecked,
+        // permanently disable the graphs until reset.
+        if (animationController.isRunning() && !sunCb.isSelected()) {
+            graphsLocked = true;
+            graph.setGraphsEnabled(false);
+        }
     }
     
     @FXML
@@ -383,6 +411,13 @@ public class UIController {
         pauseBtn.setDisable(true);
         startBtn.setDisable(false);
         resetBtn.setDisable(true);
+        
+        graphsLocked = false;
+        
+        sunCb.setSelected(true);
+        animationController.setSunGravity(true);
+        
+        graph.setGraphsEnabled(true);   
     }
     
     @FXML

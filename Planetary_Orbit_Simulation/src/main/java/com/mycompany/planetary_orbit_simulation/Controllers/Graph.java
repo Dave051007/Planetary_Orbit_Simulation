@@ -35,6 +35,15 @@ public class Graph {
     }
     
     /**
+    * Enables or disables both graphs.
+    * @param enabled true to enable the graphs, false to disable them
+    */
+    public void setGraphsEnabled(boolean enabled) {
+        velocityGraph.setDisable(!enabled);
+        accelerationGraph.setDisable(!enabled);
+    }
+    
+    /**
      * Clears acceleration and velocity graph data
      */
     public void resetGraph() {

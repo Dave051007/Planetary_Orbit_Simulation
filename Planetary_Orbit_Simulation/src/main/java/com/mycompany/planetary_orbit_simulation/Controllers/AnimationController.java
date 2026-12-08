@@ -579,4 +579,8 @@ public class AnimationController {
     public void setGraph(Graph graph) {
         this.graph = graph;
     }
+    
+    public boolean isRunning() {
+        return isRunning;
+    }
 }
