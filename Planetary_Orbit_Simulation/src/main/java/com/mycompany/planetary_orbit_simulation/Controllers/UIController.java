@@ -276,6 +276,12 @@ public class UIController {
             planet.getShape().setCursor(Cursor.HAND);
             planet.getShape().setOnMouseClicked(e -> {
                 selectPlanet(planet);
+                
+                if (graphsLocked) {
+                    graph.resetGraph();
+                    return;
+                }
+                
                 graph.displayGraph(planet, orbitalPeriod);
                 planetNameLabelGraph.setText(planet.getName());
                 graph.updateCurrentPosition(animationController.getSimulationTime());
