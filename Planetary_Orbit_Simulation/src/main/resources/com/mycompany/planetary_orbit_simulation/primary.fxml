@@ -80,9 +80,23 @@
          </padding>
       </VBox>
    </left>
-   <center>
-      <Pane fx:id="animationAreaPane" onScroll="#mouseWheelZoom" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
-   </center>
+    <center>
+    <Pane fx:id="animationAreaPane" onScroll="#mouseWheelZoom"
+          prefHeight="200.0" prefWidth="200.0"
+          BorderPane.alignment="CENTER">
+
+       <children>
+          <Button fx:id="musicBtn"
+                  layoutX="10.0"
+                  layoutY="10.0"
+                  mnemonicParsing="false"
+                  onAction="#toggleBackgroundMusic"
+                  prefHeight="30.0"
+                  prefWidth="110.0"
+                  text="♫ Music: On"/>
+       </children>
+    </Pane>
+</center>
    <padding>
       <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
    </padding>

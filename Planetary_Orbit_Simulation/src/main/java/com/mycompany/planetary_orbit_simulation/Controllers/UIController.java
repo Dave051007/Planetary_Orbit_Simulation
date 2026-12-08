@@ -29,6 +29,9 @@ import javafx.scene.shape.Circle;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TitledPane;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import java.net.URL;
 
 /**
  * 
@@ -112,9 +115,14 @@ public class UIController {
     private Planet selectedPlanet;
     private boolean sunSelected = false;  
     private boolean graphsLocked = false;
+    
+    // Background music
+    private MediaPlayer backgroundMusic;
+    @FXML private Button musicBtn;
 
     public void initialize() {
         addStarBackground();
+        playBackgroundMusic();
         animationController = new AnimationController(animationAreaPane);
 
         // Custom planet code
@@ -326,13 +334,15 @@ public class UIController {
             lbl.setMinHeight(Label.USE_PREF_SIZE);       // never squash the wrapped lines
         }
 
-        // Click any planet to show its info
         // Click any planet to show its info and its graphs
         for (Planet planet : system.getPlanets()) {
             double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
 
             planet.getShape().setCursor(Cursor.HAND);
             planet.getShape().setOnMouseClicked(e -> {
+                if (!e.isStillSincePress()) {
+                    return;         // it was a drag, not a click
+                }
                 selectPlanet(planet);
                 
                 if (graphsLocked) {
@@ -348,7 +358,11 @@ public class UIController {
 
         // Click the Sun to show its info
         system.getSun().getShape().setCursor(Cursor.HAND);
-        system.getSun().getShape().setOnMouseClicked(e -> selectSun());
+        system.getSun().getShape().setOnMouseClicked(e -> {
+            if (e.isStillSincePress()) {
+                selectSun();
+            }
+        });
 
         selectPlanet(system.getPlanet("Earth"));   // default selection
 
@@ -530,6 +544,39 @@ public class UIController {
         stars.heightProperty().addListener(o -> draw.run());
     }
     
+    private void playBackgroundMusic() {
+    URL resource = getClass().getResource(
+        "/com/mycompany/planetary_orbit_simulation/music/background.mp3"
+    );
+
+    if (resource == null) {
+        System.out.println("Music file not found!");
+        return;
+    }
+
+    Media media = new Media(resource.toExternalForm());
+
+    backgroundMusic = new MediaPlayer(media);
+    backgroundMusic.setCycleCount(MediaPlayer.INDEFINITE);
+    backgroundMusic.setVolume(0.25);
+    backgroundMusic.play();
+    }
+    
+    @FXML
+    private void toggleBackgroundMusic() {
+        if (backgroundMusic == null) {
+            return;
+        }
+
+        if (backgroundMusic.getStatus() == MediaPlayer.Status.PLAYING) {
+            backgroundMusic.pause();
+            musicBtn.setText("♫ Music: Off");
+        } else {
+            backgroundMusic.play();
+            musicBtn.setText("♫ Music: On");
+        }
+    }
+
     @FXML
     void displayCustomPlanetSettings(ActionEvent event) {
         showingCustomPlanet = !showingCustomPlanet;
