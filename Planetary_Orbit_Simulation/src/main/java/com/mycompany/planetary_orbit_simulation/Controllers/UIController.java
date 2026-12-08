@@ -4,12 +4,15 @@ import com.mycompany.planetary_orbit_simulation.Data_Model.Physics;
 import com.mycompany.planetary_orbit_simulation.Data_Model.Planet;
 import com.mycompany.planetary_orbit_simulation.Data_Model.SolarSystem;
 import com.mycompany.planetary_orbit_simulation.Data_Model.Sun;
+import java.util.Random;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.chart.LineChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -30,6 +33,7 @@ import javafx.scene.input.ScrollEvent;
 public class UIController {
     
     @FXML private Pane animationAreaPane;
+    @FXML private Pane rootPane;
     
     // Celestial Bodies
     @FXML private CheckBox sunCb;    
@@ -77,12 +81,11 @@ public class UIController {
     private AnimationController animationController;
     private Graph graph;
     private Physics physics;
-    
     private Planet selectedPlanet;
-    private boolean sunSelected = false;    
-    private boolean graphsLocked = false;
+    private boolean sunSelected = false;  
 
     public void initialize() {
+        addStarBackground();
         animationController = new AnimationController(animationAreaPane);
 
         // Zoom function
@@ -424,6 +427,42 @@ public class UIController {
         animationController.setSunGravity(true);
         
         graph.setGraphsEnabled(true);   
+    }
+    
+    /** Draws a fixed field of faint stars behind the whole window. */
+    private void addStarBackground() {
+        Canvas stars = new Canvas();
+        stars.setManaged(false);
+        stars.setMouseTransparent(true);
+        stars.widthProperty().bind(rootPane.widthProperty());
+        stars.heightProperty().bind(rootPane.heightProperty());
+        rootPane.getChildren().add(0, stars);        // index 0 = behind everything
+
+        Random rng = new Random(7);
+        double[][] star = new double[280][5];       // x%, y%, size, brightness, tint
+        for (double[] s : star) {
+            s[0] = rng.nextDouble();
+            s[1] = rng.nextDouble();
+            s[2] = rng.nextDouble() < 0.08 ? 1.3 + rng.nextDouble() : 0.4 + rng.nextDouble() * 0.8;
+            s[3] = 0.25 + rng.nextDouble() * 0.75;
+            s[4] = rng.nextInt(3);
+        }
+
+        Runnable draw = () -> {
+            GraphicsContext g = stars.getGraphicsContext2D();
+            double w = stars.getWidth();
+            double h = stars.getHeight();
+            g.clearRect(0, 0, w, h);
+            for (double[] s : star) {
+                double a = s[3];
+                g.setFill(s[4] == 0 ? Color.color(1, 1, 1, a)
+                        : s[4] == 1 ? Color.color(0.75, 0.85, 1, a)
+                        : Color.color(1, 0.93, 0.8, a));
+                g.fillOval(s[0] * w, s[1] * h, s[2] * 2, s[2] * 2);
+            }
+        };
+        stars.widthProperty().addListener(o -> draw.run());
+        stars.heightProperty().addListener(o -> draw.run());
     }
     
     @FXML

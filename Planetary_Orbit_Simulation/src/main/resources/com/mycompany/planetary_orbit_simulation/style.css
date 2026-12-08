@@ -1,0 +1,257 @@
+/* ============================================================
+   Planetary Orbit Simulation - dark space theme
+   ============================================================ */
+
+.root {
+    /* palette */
+    -space: #02030a;
+    -panel: rgba(12, 16, 30, 0.82);
+    -panel-header: rgba(26, 34, 62, 0.95);
+    -line: rgba(130, 160, 255, 0.28);
+    -text: #e6ebf8;
+    -text-dim: #8f9ab8;
+    -accent: #7ea6ff;
+    -accent-glow: rgba(126, 166, 255, 0.55);
+
+    -fx-background-color: -space;
+    -fx-base: #141a2e;
+    -fx-text-base-color: -text;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+.label {
+    -fx-text-fill: -text;
+}
+
+/* ---------- Titled panes (side panels) ---------- */
+
+.titled-pane {
+    -fx-text-fill: -text;
+}
+
+.titled-pane > .title {
+    -fx-background-color: -panel-header;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6 6 0 0;
+    -fx-border-color: -line;
+    -fx-border-radius: 6 6 0 0;
+    -fx-padding: 6 10 6 10;
+}
+
+.titled-pane > .title > .text {
+    -fx-fill: -text;
+    -fx-font-weight: bold;
+}
+
+.titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: -accent;
+}
+
+.titled-pane > *.content {
+    -fx-background-color: -panel;
+    -fx-background-radius: 0 0 6 6;
+    -fx-border-color: -line;
+    -fx-border-width: 0 1 1 1;
+    -fx-border-radius: 0 0 6 6;
+}
+
+/* ---------- Check boxes ---------- */
+
+.check-box {
+    -fx-text-fill: -text;
+}
+
+.check-box > .box,
+.check-box:focused > .box {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+    -fx-border-color: -line;
+    -fx-border-radius: 3;
+}
+
+.check-box:focused > .box {
+    -fx-effect: dropshadow(gaussian, -accent-glow, 6, 0.2, 0, 0);
+}
+
+.check-box:selected > .box,
+.check-box:selected:focused > .box {
+    -fx-background-color: -accent;
+    -fx-border-color: -accent;
+}
+
+.check-box:selected > .box > .mark {
+    -fx-background-color: -space;
+}
+
+/* ---------- Buttons ---------- */
+
+.button,
+.button:focused {
+    -fx-background-color: linear-gradient(to bottom, #232c4d, #161c33);
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-text-fill: -text;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #2f3b6b, #1c2444);
+    -fx-border-color: -accent;
+    -fx-effect: dropshadow(gaussian, -accent-glow, 10, 0.15, 0, 0);
+}
+
+.button:pressed {
+    -fx-background-color: #0f1428;
+}
+
+.button:disabled {
+    -fx-opacity: 0.35;
+}
+
+/* Start - green */
+#startBtn, #startBtn:focused {
+    -fx-background-color: linear-gradient(to bottom, #1f4a3a, #123024);
+    -fx-border-color: rgba(111, 227, 160, 0.55);
+    -fx-text-fill: #8ff0b8;
+}
+#startBtn:hover {
+    -fx-background-color: linear-gradient(to bottom, #28634d, #174230);
+    -fx-border-color: #6fe3a0;
+    -fx-effect: dropshadow(gaussian, rgba(111, 227, 160, 0.5), 10, 0.15, 0, 0);
+}
+
+/* Pause - amber */
+#pauseBtn, #pauseBtn:focused {
+    -fx-background-color: linear-gradient(to bottom, #4d3d1a, #30250f);
+    -fx-border-color: rgba(255, 203, 107, 0.55);
+    -fx-text-fill: #ffd98a;
+}
+#pauseBtn:hover {
+    -fx-background-color: linear-gradient(to bottom, #655022, #41331a);
+    -fx-border-color: #ffcb6b;
+    -fx-effect: dropshadow(gaussian, rgba(255, 203, 107, 0.5), 10, 0.15, 0, 0);
+}
+
+/* Reset - coral */
+#resetBtn, #resetBtn:focused {
+    -fx-background-color: linear-gradient(to bottom, #4d2229, #301318);
+    -fx-border-color: rgba(255, 123, 132, 0.55);
+    -fx-text-fill: #ff9aa1;
+}
+#resetBtn:hover {
+    -fx-background-color: linear-gradient(to bottom, #682d36, #421a20);
+    -fx-border-color: #ff7b84;
+    -fx-effect: dropshadow(gaussian, rgba(255, 123, 132, 0.5), 10, 0.15, 0, 0);
+}
+
+/* Custom Planet - accent violet-blue */
+#customPlanetBtn, #customPlanetBtn:focused {
+    -fx-background-color: linear-gradient(to bottom, #3a3f8f, #252963);
+    -fx-border-color: rgba(160, 175, 255, 0.7);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+#customPlanetBtn:hover {
+    -fx-background-color: linear-gradient(to bottom, #4a51b5, #2f3480);
+    -fx-border-color: #a9b6ff;
+    -fx-effect: dropshadow(gaussian, rgba(140, 155, 255, 0.6), 12, 0.2, 0, 0);
+}
+
+/* Zoom -/+ buttons */
+#minBtn, #plusBtn {
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Sliders ---------- */
+
+.slider .track {
+    -fx-background-color: rgba(255, 255, 255, 0.16);
+    -fx-background-radius: 3;
+}
+
+.slider .thumb,
+.slider:focused .thumb {
+    -fx-background-color: -accent;
+    -fx-background-insets: 0;
+    -fx-effect: dropshadow(gaussian, -accent-glow, 8, 0.3, 0, 0);
+}
+
+.slider .axis {
+    -fx-tick-label-fill: -text-dim;
+}
+
+/* ---------- Text field (custom planet panel) ---------- */
+
+.text-field,
+.text-field:focused {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: -line;
+    -fx-border-radius: 6;
+    -fx-text-fill: -text;
+    -fx-prompt-text-fill: -text-dim;
+    -fx-highlight-fill: -accent;
+    -fx-highlight-text-fill: -space;
+}
+
+.text-field:focused {
+    -fx-border-color: -accent;
+}
+
+/* Card used by the Create Custom Planet panel */
+.custom-card {
+    -fx-background-color: -panel;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+}
+
+/* ---------- Graphs ---------- */
+
+.chart {
+    -fx-background-color: transparent;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.chart-title {
+    -fx-text-fill: -text;
+}
+
+.axis {
+    -fx-tick-label-fill: -text-dim;
+}
+
+.axis-label {
+    -fx-text-fill: -text-dim;
+}
+
+.axis-tick-mark,
+.axis-minor-tick-mark {
+    -fx-stroke: rgba(255, 255, 255, 0.25);
+}
+
+.chart-series-line {
+    -fx-stroke-width: 2px;
+}
+
+/* data curve */
+.default-color0.chart-series-line {
+    -fx-stroke: #ff9f5a;
+}
+
+/* "current time" marker line */
+.default-color1.chart-series-line {
+    -fx-stroke: rgba(255, 255, 255, 0.75);
+    -fx-stroke-width: 1.2px;
+    -fx-stroke-dash-array: 4 4;
+}
