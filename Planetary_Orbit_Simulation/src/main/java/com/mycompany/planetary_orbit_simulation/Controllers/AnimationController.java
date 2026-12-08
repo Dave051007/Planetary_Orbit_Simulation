@@ -582,6 +582,14 @@ public class AnimationController {
         });
     }
 
+    /** Puts the view back in the centre.
+    */
+   public void resetView() {
+       panX.set(0);
+       panY.set(0);
+       updateAllPlanetPositions();
+   }
+    
     /**
      * Shows or hides all the planets (not the Sun) at once.
      */

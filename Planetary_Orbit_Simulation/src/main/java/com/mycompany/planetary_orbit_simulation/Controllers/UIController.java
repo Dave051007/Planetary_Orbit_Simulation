@@ -278,6 +278,9 @@ public class UIController {
 
             planet.getShape().setCursor(Cursor.HAND);
             planet.getShape().setOnMouseClicked(e -> {
+                if (!e.isStillSincePress()) {
+                    return;         // it was a drag, not a click
+                }
                 selectPlanet(planet);
                 
                 if (graphsLocked) {
