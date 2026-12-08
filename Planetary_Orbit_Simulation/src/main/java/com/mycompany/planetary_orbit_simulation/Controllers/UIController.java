@@ -25,6 +25,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
 import javafx.scene.input.ScrollEvent;
+import javafx.scene.shape.Circle;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 
 /**
  * 
@@ -71,12 +74,29 @@ public class UIController {
     @FXML private Button minBtn;
     @FXML private Button plusBtn;
     
+    // Custom Planet panel
+    @FXML private Circle colorBlue;
+    @FXML private Circle colorOrange;
+    @FXML private Circle colorPurple;
+    @FXML private Circle colorYellow;
+    @FXML private Button addButton;
+    @FXML private Label customDistanceLbl;
+    @FXML private Slider customDistanceSlider;
+    @FXML private TextField customName;
+    @FXML private Button customPlanetBtn;
+    @FXML private ListView<String> customPlanetsList;
+    @FXML private Label customRadiusLabel;
+    @FXML private Slider customRadiusSlider;
+    @FXML private Pane customPlanetPane;
+    
     // Orbit Line Legend
     @FXML private VBox orbitLegendBox;
+    
     // Graphs
     @FXML private LineChart<Number, Number> accelerationGraph;
     @FXML private LineChart<Number, Number> velocityGraph;
     @FXML private Label planetNameLabelGraph;
+    @FXML private Pane graphPane;
     
     private AnimationController animationController;
     private Graph graph;
@@ -471,6 +491,15 @@ public class UIController {
         // change right side to customization panel
     }
     
+    @FXML
+    void addCustomPlanet(ActionEvent event) {
+
+    }
+    
+    @FXML
+    void removeCustomPlanet(ActionEvent event) {
+        
+    }
     
     @FXML
     void mouseWheelZoom(ScrollEvent event) {
