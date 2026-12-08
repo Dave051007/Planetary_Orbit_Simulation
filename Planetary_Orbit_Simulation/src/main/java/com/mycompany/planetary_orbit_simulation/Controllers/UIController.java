@@ -83,6 +83,7 @@ public class UIController {
     private Physics physics;
     private Planet selectedPlanet;
     private boolean sunSelected = false;  
+    private boolean graphsLocked = false;
 
     public void initialize() {
         addStarBackground();
