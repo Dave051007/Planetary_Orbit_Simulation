@@ -25,6 +25,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
 import javafx.scene.input.ScrollEvent;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import java.net.URL;
 
 /**
  * 
@@ -73,6 +76,7 @@ public class UIController {
     
     // Orbit Line Legend
     @FXML private VBox orbitLegendBox;
+    
     // Graphs
     @FXML private LineChart<Number, Number> accelerationGraph;
     @FXML private LineChart<Number, Number> velocityGraph;
@@ -84,9 +88,14 @@ public class UIController {
     private Planet selectedPlanet;
     private boolean sunSelected = false;  
     private boolean graphsLocked = false;
+    
+    // Background music
+    private MediaPlayer backgroundMusic;
+    @FXML private Button musicBtn;
 
     public void initialize() {
         addStarBackground();
+        playBackgroundMusic();
         animationController = new AnimationController(animationAreaPane);
 
         // Zoom function
@@ -470,6 +479,24 @@ public class UIController {
         };
         stars.widthProperty().addListener(o -> draw.run());
         stars.heightProperty().addListener(o -> draw.run());
+    }
+    
+    private void playBackgroundMusic() {
+    URL resource = getClass().getResource(
+        "/com/mycompany/planetary_orbit_simulation/music/background.mp3"
+    );
+
+    if (resource == null) {
+        System.out.println("Music file not found!");
+        return;
+    }
+
+    Media media = new Media(resource.toExternalForm());
+
+    backgroundMusic = new MediaPlayer(media);
+    backgroundMusic.setCycleCount(MediaPlayer.INDEFINITE);
+    backgroundMusic.setVolume(0.25);
+    backgroundMusic.play();
     }
     
     @FXML
