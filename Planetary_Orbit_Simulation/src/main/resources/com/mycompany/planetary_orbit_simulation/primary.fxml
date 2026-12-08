@@ -92,13 +92,13 @@
             <Insets left="10.0" />
          </BorderPane.margin>
          <children>
-            <TitledPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="450.0" prefWidth="222.0" text="Graphs" VBox.vgrow="ALWAYS">
+            <TitledPane fx:id="rightTitledPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="450.0" prefWidth="222.0" text="Graphs" VBox.vgrow="ALWAYS">
                <content>
                   <StackPane prefHeight="150.0" prefWidth="200.0">
                      <children>
-                        <Pane fx:id="customPlanetPane" opacity="0.0" prefHeight="370.0" prefWidth="178.0">
+                        <Pane fx:id="customPlanetPane" prefHeight="370.0" prefWidth="178.0">
                            <children>
-                              <VBox layoutX="1.0" layoutY="7.0" opacity="0.0" prefHeight="344.0" prefWidth="175.0" spacing="5.0">
+                              <VBox layoutX="1.0" layoutY="7.0" prefHeight="344.0" prefWidth="175.0" spacing="5.0">
                                  <children>
                                     <Label text="Planet Name" />
                                     <TextField fx:id="customName" />
@@ -129,7 +129,7 @@
                         </Pane>
                         <Pane fx:id="graphPane" prefHeight="200.0" prefWidth="200.0">
                            <children>
-                              <LineChart fx:id="velocityGraph" animated="false" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-23.0" layoutY="14.0" legendVisible="false" prefHeight="191.0" prefWidth="207.0" verticalGridLinesVisible="false">
+                              <LineChart fx:id="velocityGraph" animated="false" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-22.0" legendVisible="false" prefHeight="191.0" prefWidth="207.0" verticalGridLinesVisible="false">
                                  <xAxis>
                                     <NumberAxis animated="false" label="Time (h)" side="BOTTOM" tickLabelsVisible="false">
                                        <tickLabelFont>
@@ -145,7 +145,7 @@
                                     </NumberAxis>
                                  </yAxis>
                               </LineChart>
-                              <LineChart fx:id="accelerationGraph" animated="false" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-25.0" layoutY="173.0" legendVisible="false" prefHeight="209.0" prefWidth="212.0" verticalGridLinesVisible="false">
+                              <LineChart fx:id="accelerationGraph" animated="false" createSymbols="false" horizontalGridLinesVisible="false" layoutX="-24.0" layoutY="167.0" legendVisible="false" prefHeight="209.0" prefWidth="212.0" verticalGridLinesVisible="false">
                                  <xAxis>
                                     <NumberAxis animated="false" label="Time (h)" side="BOTTOM" tickLabelsVisible="false">
                                        <tickLabelFont>

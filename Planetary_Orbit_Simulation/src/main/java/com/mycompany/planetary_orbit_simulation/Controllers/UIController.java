@@ -28,6 +28,7 @@ import javafx.scene.input.ScrollEvent;
 import javafx.scene.shape.Circle;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TitledPane;
 
 /**
  * 
@@ -88,6 +89,7 @@ public class UIController {
     @FXML private Label customRadiusLabel;
     @FXML private Slider customRadiusSlider;
     @FXML private Pane customPlanetPane;
+    @FXML private TitledPane rightTitledPane;
     
     // Orbit Line Legend
     @FXML private VBox orbitLegendBox;
@@ -97,6 +99,8 @@ public class UIController {
     @FXML private LineChart<Number, Number> velocityGraph;
     @FXML private Label planetNameLabelGraph;
     @FXML private Pane graphPane;
+    
+    private boolean showingCustomPlanet = false;
     
     private AnimationController animationController;
     private Graph graph;
@@ -323,6 +327,16 @@ public class UIController {
                 new KeyFrame(Duration.millis(100), e -> refreshPlanetInfo()));
         infoRefresh.setCycleCount(Timeline.INDEFINITE);
         infoRefresh.play();        
+        
+        // Initial panel settings
+        showingCustomPlanet = false;
+
+        graphPane.setVisible(true);
+        graphPane.setManaged(true);
+
+        customPlanetPane.setVisible(false);
+        customPlanetPane.setManaged(false);
+
     }
     
     /**
@@ -488,7 +502,21 @@ public class UIController {
     
     @FXML
     void displayCustomPlanetSettings(ActionEvent event) {
-        // change right side to customization panel
+        showingCustomPlanet = !showingCustomPlanet;
+
+        graphPane.setVisible(!showingCustomPlanet);
+        graphPane.setManaged(!showingCustomPlanet);
+
+        customPlanetPane.setVisible(showingCustomPlanet);
+        customPlanetPane.setManaged(showingCustomPlanet);
+        
+        if (showingCustomPlanet) {
+            customPlanetBtn.setText("Graphs");
+            rightTitledPane.setText("Custom Planet");
+        } else {
+            customPlanetBtn.setText("Custom Planet");
+            rightTitledPane.setText("Graphs");
+        }
     }
     
     @FXML
@@ -506,4 +534,17 @@ public class UIController {
         double newZoom = animationController.mouseWheelZoom(event.getDeltaY(), zoomSlider.getValue());
         zoomSlider.setValue(newZoom);
     }
+    
+    /**
+    * Makes all children of a pane visible or invisible.
+    * Also updates their managed property to prevent empty spaces.
+    * @param pane the pane containing the children
+    * @param visible true to show children, false to hide them
+    */
+   private void setPaneChildrenVisible(Pane pane, boolean visible) {
+       for (javafx.scene.Node node : pane.getChildren()) {
+           node.setVisible(visible);
+           node.setManaged(visible);
+       }
+   }
 }
