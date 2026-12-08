@@ -29,9 +29,24 @@ public class Graph {
     
     private final double GRAVITATIONAL_CONSTANT = 6.6743e-11;
     
+    private boolean graphsEnabled = true;
+    
     public Graph(LineChart<Number, Number> velocityGraph, LineChart<Number, Number> accelerationGraph) {
         this.velocityGraph = velocityGraph;
         this.accelerationGraph = accelerationGraph;
+    }
+    
+    /**
+    * Enables or disables both graphs.
+    * @param enabled true to enable the graphs, false to disable them
+    */
+    public void setGraphsEnabled(boolean enabled) {
+        velocityGraph.setDisable(!enabled);
+        accelerationGraph.setDisable(!enabled);
+        
+        if (!enabled) {
+            resetGraph();
+        }
     }
     
     /**
@@ -51,7 +66,10 @@ public class Graph {
      * @param planet the selected planet
      * @param orbitalPeriod the planet's orbital period in seconds
      */
-    public void displayGraph(Planet planet, double orbitalPeriod) {
+    public void displayGraph(Planet planet, double orbitalPeriod) {   
+        if (!graphsEnabled) {
+            return;
+        }
         this.orbitalPeriod = orbitalPeriod;
         
         XYChart.Series<Number, Number> velocitySeries =

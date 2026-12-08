@@ -76,7 +76,7 @@
       </VBox>
    </left>
    <center>
-      <Pane fx:id="animationAreaPane" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+      <Pane fx:id="animationAreaPane" onScroll="#mouseWheelZoom" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
    </center>
    <padding>
       <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />

@@ -24,6 +24,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
+import javafx.scene.input.ScrollEvent;
 
 /**
  * 
@@ -81,18 +82,25 @@ public class UIController {
     private Graph graph;
     private Physics physics;
     private Planet selectedPlanet;
-    private boolean sunSelected = false;    
+    private boolean sunSelected = false;  
+    private boolean graphsLocked = false;
 
     public void initialize() {
         addStarBackground();
         animationController = new AnimationController(animationAreaPane);
 
-        // Control Bar event handlers
+        // Zoom function
         zoomLbl.textProperty().bind(
                 zoomSlider.valueProperty().asString("Zoom (%.0fx)"));
         
         zoomSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             animationController.setZoom(newValue.doubleValue());
+        });
+        
+        zoomSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
+            double zoomValue = newValue.doubleValue();
+            animationController.setZoom(zoomValue);
+            zoomLbl.setText(String.format("%.1fx", zoomValue));
         });
         
         // Animation speed function
@@ -153,6 +161,18 @@ public class UIController {
             );
             
             animationController.setSunGravity(newValue);
+            
+            if (graphsLocked) {
+                return;
+            }
+            
+            // Before starting or while paused: graphs can be enabled/disabled
+            // During animation: unchecking the Sun locks the graphs
+            if (!newValue && animationController.isRunning()) {
+                graphsLocked = true;
+            }
+            
+            graph.setGraphsEnabled(newValue);
         });
 
         mercuryCb.selectedProperty().addListener((obs, oldValue, newValue) -> {
@@ -260,6 +280,12 @@ public class UIController {
             planet.getShape().setCursor(Cursor.HAND);
             planet.getShape().setOnMouseClicked(e -> {
                 selectPlanet(planet);
+                
+                if (graphsLocked) {
+                    graph.resetGraph();
+                    return;
+                }
+                
                 graph.displayGraph(planet, orbitalPeriod);
                 planetNameLabelGraph.setText(planet.getName());
                 graph.updateCurrentPosition(animationController.getSimulationTime());
@@ -365,6 +391,13 @@ public class UIController {
     @FXML
     void startMotion(ActionEvent event) { 
         animationController.startAnimation();
+    
+        // checks whether the Sun is unchecked
+        if (!sunCb.isSelected()) {
+            graphsLocked = true;
+            graph.setGraphsEnabled(false);
+        }
+
         pauseBtn.setDisable(false);
         startBtn.setDisable(true);
         resetBtn.setDisable(false);
@@ -373,6 +406,13 @@ public class UIController {
     @FXML
     void pauseAnimation(ActionEvent event) {
         animationController.pauseAnimation(pauseBtn);
+        
+        // if the animation has resumed while the Sun is unchecked,
+        // permanently disable the graphs until reset.
+        if (animationController.isRunning() && !sunCb.isSelected()) {
+            graphsLocked = true;
+            graph.setGraphsEnabled(false);
+        }
     }
     
     @FXML
@@ -381,6 +421,13 @@ public class UIController {
         pauseBtn.setDisable(true);
         startBtn.setDisable(false);
         resetBtn.setDisable(true);
+        
+        graphsLocked = false;
+        
+        sunCb.setSelected(true);
+        animationController.setSunGravity(true);
+        
+        graph.setGraphsEnabled(true);   
     }
     
     /** Draws a fixed field of faint stars behind the whole window. */
@@ -422,5 +469,12 @@ public class UIController {
     @FXML
     void displayCustomPlanetSettings(ActionEvent event) {
         // change right side to customization panel
+    }
+    
+    
+    @FXML
+    void mouseWheelZoom(ScrollEvent event) {
+        double newZoom = animationController.mouseWheelZoom(event.getDeltaY(), zoomSlider.getValue());
+        zoomSlider.setValue(newZoom);
     }
 }
