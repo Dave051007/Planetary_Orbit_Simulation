@@ -272,7 +272,6 @@ public class UIController {
             lbl.setMinHeight(Label.USE_PREF_SIZE);       // never squash the wrapped lines
         }
 
-        // Click any planet to show its info
         // Click any planet to show its info and its graphs
         for (Planet planet : system.getPlanets()) {
             double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
@@ -294,7 +293,11 @@ public class UIController {
 
         // Click the Sun to show its info
         system.getSun().getShape().setCursor(Cursor.HAND);
-        system.getSun().getShape().setOnMouseClicked(e -> selectSun());
+        system.getSun().getShape().setOnMouseClicked(e -> {
+            if (e.isStillSincePress()) {
+                selectSun();
+            }
+        });
 
         selectPlanet(system.getPlanet("Earth"));   // default selection
 
