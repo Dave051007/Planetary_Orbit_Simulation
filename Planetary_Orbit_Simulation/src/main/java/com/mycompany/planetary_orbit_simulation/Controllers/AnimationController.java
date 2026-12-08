@@ -443,7 +443,6 @@ public class AnimationController {
                     remainingTime -= step;
                 }
                 
-                recordTrailPoints();
                 updateAllPlanetPositions();
                 
                 if (graph != null) {
