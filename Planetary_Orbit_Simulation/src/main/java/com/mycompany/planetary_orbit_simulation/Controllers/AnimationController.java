@@ -313,6 +313,7 @@ public class AnimationController {
             nameText.setMouseTransparent(true);
             nameText.setManaged(false);
             nameText.setVisible(false);
+            nameText.setFill(Color.web("#e6ebf8"));
             nameText.xProperty().bind(planetShape.centerXProperty().add(planetShape.radiusProperty()).add(4));
             nameText.yProperty().bind(planetShape.centerYProperty().subtract(planetShape.radiusProperty()).subtract(2));
             nameTexts.put(planet, nameText);

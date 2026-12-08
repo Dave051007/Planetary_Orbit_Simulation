@@ -22,7 +22,7 @@ public class SolarSystem {
         
         // Mercury
         planets.add(new Planet("Mercury", 3.3011e23,
-                5.79e10, 0, 3, Color.GRAY, "mercury.png"));
+                5.79e10, 0, 3, Color.LIGHTGRAY, "mercury.png"));
 
         // Venus
         planets.add(new Planet("Venus", 4.8675e24,
@@ -30,7 +30,7 @@ public class SolarSystem {
 
         // Earth
         planets.add(new Planet("Earth", 5.972e24,
-                1.496e11, 0, 5, Color.BLUE, "earth.png"));
+                1.496e11, 0, 5, Color.DODGERBLUE, "earth.png"));
 
         // Mars
         planets.add(new Planet("Mars", 6.4171e23,
@@ -40,17 +40,17 @@ public class SolarSystem {
         planets.add(new Planet("Jupiter", 1.8982e27,
                 7.785e11, 0, 12, Color.SIENNA, "jupiter.png"));
 
-        // Saturn
+        // Saturn (due to its ring its radius must be bigger for image formatting)
         planets.add(new Planet("Saturn", 5.6834e26,
-                1.434e12, 0, 10, Color.PERU, "saturn.png"));
+                1.434e12, 0, 19, Color.PERU, "saturn.png"));
 
         // Uranus
         planets.add(new Planet("Uranus", 8.6810e25,
-                2.871e12, 0, 8, Color.LIGHTBLUE, "uranus.png"));
+                2.871e12, 0, 7, Color.LIGHTBLUE, "uranus.png"));
 
         // Neptune
         planets.add(new Planet("Neptune", 1.02413e26,
-                4.495e12, 0, 8, Color.DARKBLUE, "neptune.png"));
+                4.495e12, 0, 6, Color.ROYALBLUE, "neptune.png"));
         
         for (Planet planet : planets) {
             planet.setSun(sun);
