@@ -47,12 +47,15 @@ public class AnimationController {
     private final Pane animationPane;
     private final SolarSystem solarSystem;
     private final BooleanProperty orbitLinesVisible = new SimpleBooleanProperty(true);
-    private static final int MAX_TRAIL_POINTS = 800;   // longest a trail can get
+    private static final int MAX_TRAIL_POINTS = 250;   // longest a trail can get
     private static final int TRAIL_SAMPLE_EVERY = 2;   // record a point every N frames
     private final BooleanProperty trailsVisible = new SimpleBooleanProperty(false);
     private final Map<Planet, Polyline> trails = new HashMap<>();
     private final Map<Planet, List<double[]>> trailPoints = new HashMap<>();
     private int trailFrameCounter = 0;
+    private final Map<Planet, Double> trailElapsedTime = new HashMap<>();
+    private final Map<Planet, Double> trailSampleIntervals = new HashMap<>();
+    
     private final DoubleProperty zoom = new SimpleDoubleProperty(1.0);
     private double sunBaseRadius;     // the Sun's size at 1x zoom
     
@@ -231,6 +234,12 @@ public class AnimationController {
 
             trails.put(planet, trail);
             trailPoints.put(planet, new ArrayList<>());
+            
+            trailElapsedTime.put(planet, 0.0);
+            
+            double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
+            trailSampleIntervals.put(planet, orbitalPeriod / MAX_TRAIL_POINTS);
+            
             animationPane.getChildren().add(trail);
         }
     }
@@ -239,19 +248,41 @@ public class AnimationController {
      * Saves each planet's current real position to its trail history.
      * Keeps only the most recent MAX_TRAIL_POINTS positions.
      */
-    private void recordTrailPoints() {
+    private void recordTrailPoints(double step) {
+        if (!trailsVisible.get()) {
+            return;
+        }
+
         trailFrameCounter++;
+
         if (trailFrameCounter % TRAIL_SAMPLE_EVERY != 0) {
             return;
         }
 
         for (Planet planet : solarSystem.getPlanets()) {
-            List<double[]> points = trailPoints.get(planet);
-            points.add(new double[] {planet.getX(), planet.getY()});
-
-            if (points.size() > MAX_TRAIL_POINTS) {
-                points.remove(0);
+            if (!animationPane.getChildren().contains(planet.getShape())
+                    || !planet.getShape().isVisible()) {
+                continue;
             }
+            
+            
+            double elapsed = trailElapsedTime.get(planet) + step;
+            double interval = trailSampleIntervals.get(planet);
+            
+            if (elapsed >= interval) {
+                List<double[]> points = trailPoints.get(planet);
+
+                points.add(new double[]{planet.getX(), planet.getY()});
+
+                if (points.size() > MAX_TRAIL_POINTS) {
+                    points.remove(0);
+                }
+
+                elapsed -= interval;
+            }
+            
+            
+            trailElapsedTime.put(planet, elapsed);
         }
     }
 
@@ -288,7 +319,9 @@ public class AnimationController {
         for (Planet planet : solarSystem.getPlanets()) {
             trailPoints.get(planet).clear();
             trails.get(planet).getPoints().clear();
+            trailElapsedTime.put(planet, 0.0);
         }
+        
         trailFrameCounter = 0;
     }
 
@@ -406,6 +439,7 @@ public class AnimationController {
                 while (remainingTime > 0) {
                     double step = Math.min(remainingTime, MAX_STEP);
                     physics.updatePhysics(solarSystem, step);
+                    recordTrailPoints(step);
                     remainingTime -= step;
                 }
                 
@@ -493,6 +527,25 @@ public class AnimationController {
     }
     
     /**
+    * Changes the zoom using the mouse wheel.
+    * Scrolling up zooms in, while scrolling down zooms out.
+    * @param scrollAmount the vertical scroll amount
+    * @param currentZoom the current zoom 
+    * @return the new zoom 
+    */
+    public double mouseWheelZoom(double scrollAmount, double currentZoom) {
+        double zoomFactor = 1.1;
+
+        if (scrollAmount > 0) {
+            currentZoom *= zoomFactor;
+        } else if (scrollAmount < 0) {
+            currentZoom /= zoomFactor;
+        }
+
+        return Math.max(1.0, Math.min(100.0, currentZoom));
+    }
+    
+    /**
      * Shows or hides all the planets (not the Sun) at once.
      */
     public void setPlanetsVisible(boolean visible) {
@@ -527,5 +580,9 @@ public class AnimationController {
 
     public void setGraph(Graph graph) {
         this.graph = graph;
+    }
+    
+    public boolean isRunning() {
+        return isRunning;
     }
 }
