@@ -25,6 +25,10 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.util.Duration;
 import javafx.scene.input.ScrollEvent;
+import javafx.scene.shape.Circle;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TitledPane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import java.net.URL;
@@ -74,6 +78,23 @@ public class UIController {
     @FXML private Button minBtn;
     @FXML private Button plusBtn;
     
+    // Custom Planet panel
+    @FXML private Circle colorBlue;
+    @FXML private Circle colorOrange;
+    @FXML private Circle colorPurple;
+    @FXML private Circle colorYellow;
+    @FXML private Button addButton;
+    @FXML private Button removeButton;
+    @FXML private Label customDistanceLbl;
+    @FXML private Slider customDistanceSlider;
+    @FXML private TextField customName;
+    @FXML private Button customPlanetBtn;
+    @FXML private ListView<String> customPlanetsList;
+    @FXML private Label customRadiusLabel;
+    @FXML private Slider customRadiusSlider;
+    @FXML private Pane customPlanetPane;
+    @FXML private TitledPane rightTitledPane;
+    
     // Orbit Line Legend
     @FXML private VBox orbitLegendBox;
     
@@ -81,10 +102,16 @@ public class UIController {
     @FXML private LineChart<Number, Number> accelerationGraph;
     @FXML private LineChart<Number, Number> velocityGraph;
     @FXML private Label planetNameLabelGraph;
+    @FXML private Pane graphPane;
+    
+    private boolean showingCustomPlanet = false;
     
     private AnimationController animationController;
     private Graph graph;
     private Physics physics;
+    private CustomPlanetController customPlanetController;
+    
+    private Color selectedCustomColor = Color.BLUE;
     private Planet selectedPlanet;
     private boolean sunSelected = false;  
     private boolean graphsLocked = false;
@@ -98,6 +125,32 @@ public class UIController {
         playBackgroundMusic();
         animationController = new AnimationController(animationAreaPane);
 
+        // Custom planet code
+        customPlanetController = new CustomPlanetController(
+            animationController.getSolarSystem(),
+            animationController,
+            customPlanetsList,
+            addButton,
+            removeButton
+        );
+        
+        selectedCustomColor = (Color) colorBlue.getFill();
+        colorBlue.setOnMouseClicked(e ->
+                selectedCustomColor = (Color) colorBlue.getFill()
+        );
+
+        colorOrange.setOnMouseClicked(e ->
+                selectedCustomColor = (Color) colorOrange.getFill()
+        );
+
+        colorPurple.setOnMouseClicked(e ->
+                selectedCustomColor = (Color) colorPurple.getFill()
+        );
+
+        colorYellow.setOnMouseClicked(e ->
+                selectedCustomColor = (Color) colorYellow.getFill()
+        );
+        
         // Zoom function
         zoomLbl.textProperty().bind(
                 zoomSlider.valueProperty().asString("Zoom (%.0fx)"));
@@ -318,6 +371,16 @@ public class UIController {
                 new KeyFrame(Duration.millis(100), e -> refreshPlanetInfo()));
         infoRefresh.setCycleCount(Timeline.INDEFINITE);
         infoRefresh.play();        
+        
+        // Initial panel settings
+        showingCustomPlanet = false;
+
+        graphPane.setVisible(true);
+        graphPane.setManaged(true);
+
+        customPlanetPane.setVisible(false);
+        customPlanetPane.setManaged(false);
+
     }
     
     /**
@@ -516,13 +579,99 @@ public class UIController {
 
     @FXML
     void displayCustomPlanetSettings(ActionEvent event) {
-        // change right side to customization panel
+        showingCustomPlanet = !showingCustomPlanet;
+
+        graphPane.setVisible(!showingCustomPlanet);
+        graphPane.setManaged(!showingCustomPlanet);
+
+        customPlanetPane.setVisible(showingCustomPlanet);
+        customPlanetPane.setManaged(showingCustomPlanet);
+        
+        if (showingCustomPlanet) {
+            customPlanetBtn.setText("Graphs");
+            rightTitledPane.setText("Custom Planet");
+        } else {
+            customPlanetBtn.setText("Custom Planet");
+            rightTitledPane.setText("Graphs");
+        }
     }
     
+    @FXML
+    void addCustomPlanet(ActionEvent event) {
+        String name = customName.getText().trim();
+
+        double distance = customDistanceSlider.getValue();
+        double radius = customRadiusSlider.getValue();
+
+        boolean added = customPlanetController.addPlanet(
+                name,
+                distance,
+                radius,
+                selectedCustomColor
+        );
+
+        if (!added) {
+            return;
+        }
+
+        // Get the newly added planet
+        Planet planet = animationController.getSolarSystem().getPlanet(name);
+
+        // Allow clicking the custom planet
+        planet.getShape().setCursor(Cursor.HAND);
+
+        // Graphs
+        planet.getShape().setOnMouseClicked(e -> {
+            selectPlanet(planet);
+
+            if (graphsLocked) {
+                graph.resetGraph();
+                return;
+            }
+
+            double orbitalPeriod = physics.calculateOrbitalPeriod(planet);
+            graph.displayGraph(planet, orbitalPeriod);
+            planetNameLabelGraph.setText(planet.getName());
+            graph.updateCurrentPosition(
+                    animationController.getSimulationTime()
+            );
+        });
+
+        customName.clear();
+    }
+    
+    @FXML
+    void removeCustomPlanet(ActionEvent event) {
+        Planet removedPlanet = customPlanetController.removeLastPlanet();
+
+        if (removedPlanet == null) {
+            return;
+        }
+
+        // Clear selection if the removed planet was selected
+        if (selectedPlanet == removedPlanet) {
+            clearSelection();
+            graph.resetGraph();
+            planetNameLabelGraph.setText("");
+        }
+    }
     
     @FXML
     void mouseWheelZoom(ScrollEvent event) {
         double newZoom = animationController.mouseWheelZoom(event.getDeltaY(), zoomSlider.getValue());
         zoomSlider.setValue(newZoom);
     }
+    
+    /**
+    * Makes all children of a pane visible or invisible.
+    * Also updates their managed property to prevent empty spaces.
+    * @param pane the pane containing the children
+    * @param visible true to show children, false to hide them
+    */
+   private void setPaneChildrenVisible(Pane pane, boolean visible) {
+       for (javafx.scene.Node node : pane.getChildren()) {
+           node.setVisible(visible);
+           node.setManaged(visible);
+       }
+   }
 }
