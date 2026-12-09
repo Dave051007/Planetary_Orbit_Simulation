@@ -30,9 +30,18 @@ import javafx.scene.text.Text;
 
 
 /**
-*
-* @author Admin
-*/
+ * Controls the solar system animation.Responsible for showing 
+ * the Sun and planets on the screen and updating how they look and where 
+ * they appear. 
+ * 
+ * Handles planet movement, zooming, panning, orbit
+ * lines, trails, visibility settings, and animation controls.
+ *
+ * Communicates with the Physics class to update planetary positions and
+ * manages the JavaFX nodes displayed in the animation pane.
+ *
+ * @author Leo and Dave
+ */
 public class AnimationController {
     private double SCALE =  1e9;           // 1 pixel = 1 * 10^9 m (temporary)
     private static final double MAX_ORBIT = 4.495e12;   // Neptune's distance (m)
@@ -72,6 +81,13 @@ public class AnimationController {
 
     private Graph graph;
 
+    /**
+     * Creates the animation controller and initializes the solar system.
+     * Sets up the animation pane, clipping area, planetary physics, Sun,
+     * panning, orbit lines, trails, and planets.
+     *
+     * @param animationPane the JavaFX pane used to display the solar system
+     */
     public AnimationController(Pane animationPane) {
         this.animationPane = animationPane;
         this.solarSystem = new SolarSystem(new Sun(0, 0, 18.0, "sun.png"));
@@ -101,9 +117,11 @@ public class AnimationController {
         initTrails();
         initPlanets();
     }
-
-     /**
-     * Calculates the maximum available screen distance.
+    
+    /**
+     * Calculates the maximum distance planets can appear from the Sun.
+     *
+     * @return the maximum distance in pixels
      */
     private double getMaxScreenDistance() {
         return Math.max(
@@ -113,9 +131,10 @@ public class AnimationController {
     }
 
     /**
-     * Converts the planet's position into its JavaFX position. 
-     * (real life position -> position in animation pane)
-     * @param planet the planet of interest
+     * Converts a planet's real-world coordinates into screen coordinates
+     * and updates its JavaFX circle position.
+     *
+     * @param planet the planet whose screen position is updated
      */
     private void updatePlanetPosition(Planet planet) {       
         Circle sunShape = solarSystem.getSun().getShape();
@@ -150,6 +169,9 @@ public class AnimationController {
         planetShape.setCenterY(screenY);
     }
 
+    /**
+     * Updates the screen positions of all planets and redraws their trails.
+     */
     private void updateAllPlanetPositions() {
         for (Planet planet : solarSystem.getPlanets()) {
             updatePlanetPosition(planet);
@@ -159,7 +181,7 @@ public class AnimationController {
     }
 
     /**
-     * Creates a sun and adds it to the animation pane
+     * Adds the sun inside of the animation pane
      */
     private void initSun() {
         Circle sunShape = solarSystem.getSun().getShape();
@@ -171,8 +193,9 @@ public class AnimationController {
     }
 
     /**
-    * Creates an orbit for every planet and adds it to the animation pane
-    */
+     * Creates orbit lines for all planets and adds them to the
+     * animation pane. 
+     */
     private void initOrbits() {
         Circle sunShape = solarSystem.getSun().getShape();
 
@@ -196,8 +219,12 @@ public class AnimationController {
     }
 
     /**
-     * Converts a real-world position (meters) into a position in the
-     * animation pane, using the same scaling as the planets.
+     * Converts real-world coordinates in meters into screen coordinates
+     * using the current zoom level and animation pane dimensions.
+     *
+     * @param realX the real-world horizontal coordinate in meters
+     * @param realY the real-world vertical coordinate in meters
+     * @return an array containing the screen X and Y coordinates
      */
     private double[] toScreen(double realX, double realY) {
         Circle sunShape = solarSystem.getSun().getShape();
@@ -316,7 +343,7 @@ public class AnimationController {
             trails.get(planet).getPoints().setAll(screenPoints);
         }
     }
-
+    
     /**
      * Forgets all saved trail positions (used on reset).
      */
@@ -336,10 +363,14 @@ public class AnimationController {
     public void setTrailsVisible(boolean visible) {
         trailsVisible.set(visible);
         redrawTrails();
-    }    
+    }
 
     /**
      * Creates the planets and adds it to the animation pane
+     * 
+     * Initializes mouse interactions for moving the animation view.
+     * Allows the user to drag the pane to pan the view and double-click
+     * empty space to reset the view to its original position.
      */
     private void initPlanets() {
         for (Planet planet : solarSystem.getPlanets()) {
@@ -461,7 +492,10 @@ public class AnimationController {
     }
 
     /**
-     * Stops the animation. After stopping, clicking again will resume animation
+     * Pauses the animation if it is running or resumes it if it is paused.
+     * Updates the button text to reflect the current animation state.
+     *
+     * @param pauseBtn the button used to display the current animation state
      */
     public void pauseAnimation(Button pauseBtn) {
         if (isRunning) {
@@ -478,6 +512,10 @@ public class AnimationController {
 
     /**
      * Stops animation and resets all planets' parameters
+     * 
+     * Restores all planets to their initial positions.
+     * Recalculates their initial velocities and accelerations, clears their
+     * trails, and resets the simulation time and graph.
      */
     public void resetAnimation(Label planetName) {
         timer.stop();
@@ -510,6 +548,11 @@ public class AnimationController {
         previousTime = 0;
     }
 
+    /**
+     * Changes the simulation speed by adjusting the time scale.
+     *
+     * @param speed the animation speed multiplier 
+     */
     public void setAnimationSpeed(double speed) {
         TIME_SCALE = INITIAL_TIME_SCALE * speed;
     }
@@ -583,8 +626,9 @@ public class AnimationController {
         });
     }
 
-    /** Puts the view back in the centre.
-    */
+    /**
+     * Puts the view back in the center. 
+     */
    public void resetView() {
        panX.set(0);
        panY.set(0);
@@ -627,15 +671,17 @@ public class AnimationController {
     public void setGraph(Graph graph) {
         this.graph = graph;
     }
-
+    
     public boolean isRunning() {
         return isRunning;
     }
 
     /**
-    * Adds a custom planet to the solar system and initializes its orbital
-    * properties, trail, visual representation, and name label.
-    **/
+     * Adds a custom planet to the solar system. Initializes its orbital
+     * velocity, acceleration, trail, visual representation, and name label.
+     *
+     * @param planet the custom planet to add
+     */
     public void addCustomPlanet(Planet planet) {
         solarSystem.addPlanet(planet);
         double distance = Math.hypot(planet.getX(), planet.getY());
@@ -698,9 +744,12 @@ public class AnimationController {
 
 
     /**
-    * Removes a custom planet from the solar system and its visual components
-    * from the animation pane.
-    **/
+     * Removes a custom planet from the solar system and the animation pane.
+     * Also removes its trail and name label, then recalculates gravitational
+     * accelerations for the remaining planets.
+     *
+     * @param planet the custom planet to remove
+     */
     public void removeCustomPlanet(Planet planet) {
         // Removes planet from pane
         animationPane.getChildren().remove(planet.getShape());
