@@ -5,9 +5,14 @@ import javafx.scene.shape.Circle;
 import javafx.scene.paint.ImagePattern;
 
 /**
+ * Represents a planet in the planetary orbit simulation.
  *
- * @author Admin
+ * Stores the planet's physical properties, position, velocity,
+ * acceleration, initial values, and JavaFX shape used to display it.
+ *
+ * @author Dave
  */
+
 public class Planet {
     private String name;
     private Sun sun;
@@ -34,6 +39,15 @@ public class Planet {
     private double radius;
     private Color planetColor;
 
+    
+    /**
+     * Creates a planet with the specified physical and visual properties,
+     * optionally using an image as its appearance.
+     *
+     * Initializes the planet's position, velocity, acceleration, and
+     * JavaFX circle shape. If an image is provided and loaded successfully,
+     * it is used as the shape's fill.
+     */
     public Planet(String name, double mass, double x, double y, double radius, Color planetColor) {
         this(name, mass, x, y, radius, planetColor, null);
     }

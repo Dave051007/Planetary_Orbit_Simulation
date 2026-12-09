@@ -6,7 +6,7 @@ import javafx.scene.paint.ImagePattern;
 
 /**
  * 
- * @author admin
+ * @author Leo
  */
 public final class BodyImages {
     private static final String IMAGE_FOLDER =

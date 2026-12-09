@@ -5,8 +5,12 @@ import javafx.scene.shape.Circle;
 import javafx.scene.paint.ImagePattern;
 
 /**
+ * Represents the Sun in the planetary orbit simulation.
  *
- * @author Admin
+ * Stores the Sun's mass, position, and JavaFX circle shape.
+ * The Sun can be displayed using a yellow color or an optional image.
+ *
+ * @author Dave
  */
 public class Sun {
     private final double mass = 1.989e30;

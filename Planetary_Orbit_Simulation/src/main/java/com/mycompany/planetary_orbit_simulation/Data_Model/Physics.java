@@ -5,6 +5,11 @@
 package com.mycompany.planetary_orbit_simulation.Data_Model;
 
 /**
+ * Handles the physics calculations for the planetary orbit simulation.
+ *
+ * Calculates orbital periods, initial velocities, and gravitational
+ * accelerations. Also updates the positions and velocities of planets
+ * as the simulation runs.
  *
  * @author Dave
  */
@@ -41,7 +46,12 @@ public class Physics {
     }
     
     /**
-     * Calculates the orbital acceleration of a planet based on the planet's parameters
+     * Calculates the orbital acceleration of a planet based
+     * on the planet's parameters
+     * 
+     * If Sun gravity is disabled, all planet accelerations are set to zero.
+     *
+     * @param solarSystem the solar system containing the Sun and planets
      */
     public void calculateAccelerations(SolarSystem solarSystem) {
         Sun sun = solarSystem.getSun();
@@ -80,6 +90,9 @@ public class Physics {
 
     /**
      * Calculates the planet's initial velocity when planet is added
+     * 
+     * The initial speed is set to 95% of the circular orbital speed.
+     * 
      * @param planet the planet with initial velocity when added to the animationPane
      * @param orbitalRadius the physical distance of the planet from the sun
      */
@@ -111,7 +124,15 @@ public class Physics {
     }
 
     /**
-     * Updates the positions and velocities of all planets
+     * Updates the positions and velocities of all planets over a given
+     * time interval.
+     *
+     * Uses the planets' accelerations to calculate their new positions,
+     * recalculates acceleration at those positions, and then updates
+     * their velocities.
+     *
+     * @param solarSystem the solar system containing the planets
+     * @param dt the time interval for the physics update, in seconds
      */
     public void updatePhysics(SolarSystem solarSystem, double dt) {
         if (dt <= 0) {
@@ -165,6 +186,11 @@ public class Physics {
         }
     }
     
+    
+    /**
+     * Enables or disables the gravitational effect of the Sun on the planets.
+     * @param on true to enable Sun gravity, false to disable it
+     */
     public void setSunGravityOn(boolean on) {
         sunGravityOn = on;
     }
