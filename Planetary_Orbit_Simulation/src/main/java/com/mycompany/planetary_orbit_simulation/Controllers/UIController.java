@@ -34,7 +34,12 @@ import javafx.scene.media.MediaPlayer;
 import java.net.URL;
 
 /**
+ * Controls the main user interface of the planetary orbit simulation.
  * 
+ * Handles user interactions, connects the interface to the animation,
+ * physics, graph, and custom planet controllers, and updates the planet
+ * information displayed on screen. Listeners for nodes.
+ *
  * @author Leo
  */
 public class UIController {
@@ -120,6 +125,13 @@ public class UIController {
     private MediaPlayer backgroundMusic;
     @FXML private Button musicBtn;
 
+    /**
+     * Initializes the main interface and connects its components to the
+     * animation, graph, physics, and custom planet controllers.
+     *
+     * Sets up binders and event listeners , checkboxes, sliders, planet selection,
+     * graph display, background stars, and background music. 
+     */
     public void initialize() {
         addStarBackground();
         playBackgroundMusic();
@@ -466,6 +478,10 @@ public class UIController {
         distanceSunLbl.setText(String.format("Distance from Sun (km): %.4e", Math.hypot(dxKm, dyKm)));
     }
     
+    /**
+     * Starts the planetary simulation.
+     * @param event the action event triggered by the start button
+     */
     @FXML
     void startMotion(ActionEvent event) { 
         animationController.startAnimation();
@@ -481,6 +497,10 @@ public class UIController {
         resetBtn.setDisable(false);
     }
     
+    /**
+     * Pauses or resumes the planetary simulation.
+     * @param event the action event triggered by the pause button
+     */
     @FXML
     void pauseAnimation(ActionEvent event) {
         animationController.pauseAnimation(pauseBtn);
@@ -493,6 +513,11 @@ public class UIController {
         }
     }
     
+    /**
+     * Resets the planetary simulation and restores the initial interface
+     * settings, including the graph controls and Sun gravity.
+     * @param event the action event triggered by the reset button
+     */
     @FXML
     void resetAnimation(ActionEvent event) {
         animationController.resetAnimation(planetNameLabelGraph);
@@ -577,6 +602,14 @@ public class UIController {
         }
     }
 
+    /**
+     * Switches between the graph panel and the custom planet panel.
+     *
+     * Updates the visibility and managed properties of both panels and
+     * changes the button and titled pane labels.
+     *
+     * @param event the action event triggered by the panel switch button
+     */
     @FXML
     void displayCustomPlanetSettings(ActionEvent event) {
         showingCustomPlanet = !showingCustomPlanet;
@@ -596,6 +629,15 @@ public class UIController {
         }
     }
     
+    /**
+     * Creates a custom planet using the name, distance, radius, and color
+     * selected by the user.
+     *
+     * Adds the planet to the simulation, allows it to be selected, and
+     * displays its graphs when clicked.
+     *
+     * @param event the action event triggered by the add planet button
+     */
     @FXML
     void addCustomPlanet(ActionEvent event) {
         String name = customName.getText().trim();
@@ -640,6 +682,12 @@ public class UIController {
         customName.clear();
     }
     
+    
+    /**
+     * Removes the most recently added custom planet.
+     * Clears the selection and graph data if the removed planet was selected.
+     * @param event the action event triggered by the remove planet button
+     */
     @FXML
     void removeCustomPlanet(ActionEvent event) {
         Planet removedPlanet = customPlanetController.removeLastPlanet();
@@ -656,6 +704,11 @@ public class UIController {
         }
     }
     
+    /**
+     * Handles mouse wheel scrolling to adjust the simulation zoom.
+     * Updates the zoom slider using the new zoom value.
+     * @param event the scroll event containing the mouse wheel movement
+     */
     @FXML
     void mouseWheelZoom(ScrollEvent event) {
         double newZoom = animationController.mouseWheelZoom(event.getDeltaY(), zoomSlider.getValue());

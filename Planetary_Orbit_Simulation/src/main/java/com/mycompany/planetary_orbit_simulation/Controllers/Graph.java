@@ -11,8 +11,12 @@ import javafx.scene.chart.XYChart;
 
 
 /**
+ * Controls the velocity and acceleration graphs of the planetary simulation.
+ * Calculates the changes in a planet's velocity and acceleration throughout
+ * one complete orbital period and displays the results using JavaFX line charts.
+ * Also updates the vertical line markers to indicate the current simulation time.
  *
- * @author Admin
+ * @author Dave
  */
 public class Graph {
     private LineChart<Number, Number> velocityGraph;
@@ -31,6 +35,12 @@ public class Graph {
     
     private boolean graphsEnabled = true;
     
+    /**
+     * Creates the graph controller object. 
+     *
+     * @param velocityGraph the line chart used to display velocity data
+     * @param accelerationGraph the line chart used to display acceleration data
+     */
     public Graph(LineChart<Number, Number> velocityGraph, LineChart<Number, Number> accelerationGraph) {
         this.velocityGraph = velocityGraph;
         this.accelerationGraph = accelerationGraph;
@@ -50,7 +60,7 @@ public class Graph {
     }
     
     /**
-     * Clears acceleration and velocity graph data
+     * Clears acceleration and velocity graph data.
      */
     public void resetGraph() {
         accelerationGraph.getData().clear();
@@ -93,8 +103,9 @@ public class Graph {
        accelerationGraph.getData().add(accelerationLineSeries);
     }
     
-        /**
+    /**
      * Calculates the planet's velocity throughout one complete orbital period.
+     * Calculates the y(velocity) values of x(time).
      * @param planet the planet being simulated
      * @param orbitalPeriod the time required for one complete orbit (seconds)
      * @return an XY series containing time(h) (x) and velocity (y) in km/h
@@ -154,8 +165,9 @@ public class Graph {
         return series;
     }
     
-        /**
+    /**
      * Calculates the planet's acceleration throughout one complete orbital period.
+     * Calculates the y(acceleration) values of x(time).
      * @param planet the planet being simulated
      * @param orbitalPeriod the time required for one complete orbit (seconds)
      * @return an XY series containing time(h)(x) and acceleration (y) in km/h^2
