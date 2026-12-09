@@ -7,6 +7,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.paint.Color;
 
+/**
+ * Controls the creation and removal of custom planets.
+ * Manages the custom planet list and updates the add and remove buttons
+ * based on the number of planets in the solar system.
+ *
+ * @author Dave
+ */
 public class CustomPlanetController {
     private static final int MAX_PLANETS = 5;
     private static final double DEFAULT_MASS = 5.972e24;
@@ -17,6 +24,16 @@ public class CustomPlanetController {
     private Button addButton;
     private Button removeButton;
 
+    /**
+     * Creates custom planet controller object and initializes its references
+     * to the solar system, animation controller, list, and buttons.
+     *
+     * @param solarSystem the solar system that stores the planets
+     * @param animationController the controller that manages planetary animation and nodes inside animation pane
+     * @param customPlanetsList the list displaying the names of custom planets
+     * @param addButton the button used to add custom planets
+     * @param removeButton the button used to remove the last custom planet
+     */
     public CustomPlanetController(SolarSystem solarSystem, AnimationController animationController, ListView<String> customPlanetsList, Button addButton, Button removeButton) {
         this.solarSystem = solarSystem;
         this.animationController = animationController;
@@ -27,7 +44,18 @@ public class CustomPlanetController {
         updateButtons();
     }
     
-    // Add a custom planet
+    /**
+     * Creates and adds a custom planet to the solar system.
+     * Checks that the name is valid, that the maximum planet limit
+     * has not been reached, and that the name is not already in use.
+     * Updates the animation pane and custom planet list after adding.
+     *
+     * @param name the name of the custom planet
+     * @param distance the initial distance from the Sun in meters
+     * @param radius the radius of the planet's displayed shape
+     * @param color the display color of the planet
+     * @return true if the planet was successfully added, false otherwise
+     */
     public boolean addPlanet(String name, double distance, double radius, Color color) {
         if (name == null || name.trim().isEmpty()) {
             return false;
@@ -57,7 +85,12 @@ public class CustomPlanetController {
         return true;
     }
 
-    // Remove the last planet added
+    /**
+     * Removes the most recently added custom planet from the solar system.
+     * Updates the animation pane, custom planet list, and button states.
+     *
+     * @return the removed planet, or null if the list is empty
+     */
     public Planet removeLastPlanet() {
         if (customPlanetsList.getItems().isEmpty()) {
             updateButtons();
@@ -79,7 +112,10 @@ public class CustomPlanetController {
         return planet;
     }
     
-    // Enable or disable buttons
+    /**
+     * The add button is disabled when the maximum number of custom planets
+     * has been reached, and the remove button is disabled when the list is empty.
+     */
     private void updateButtons() {
         addButton.setDisable(customPlanetsList.getItems().size() >= MAX_PLANETS);
 
