@@ -63,3 +63,20 @@ Our goal is to encourage interest in astronomy and planetary science by providin
 - **Testing** – Performed testing to identify issues and verify the functionality of the application.
 - **Application Design** – Designed the application's interface and styling using CSS.
 - **Planet Images** – Integrated images to visually represent the planets and improve the overall appearance of the simulation.
+
+## How to Run the Application
+
+### Requirements
+- JDK 17
+- Apache NetBeans IDE (recommended)
+- Maven (included with Apache NetBeans)
+
+### Steps (Using Apache NetBeans)
+1. Download or clone the repository from GitHub.
+2. Extract the ZIP file if you downloaded the project.
+3. Open Apache NetBeans.
+4. Select **File → Open Project**.
+5. Locate and open the `Planetary_Orbit_Simulation` project folder.
+7. Right-click the project and select **Clean and Build**.
+8. After the build completes successfully, right-click the project and select **Run**.
+9. The application should launch.
