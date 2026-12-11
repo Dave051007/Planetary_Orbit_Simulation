@@ -30,12 +30,36 @@ The **Planetary Orbit Simulation** is an interactive 2D model that allows users 
 
 12. **Custom Planet Creation** – Allows users to create and add custom planets by specifying their name, mass, distance from the Sun, and color.
 
+13. **Interactive Navigation** – Allows users to click and drag the animation pane to move around and adjust their view of the simulation.
+
 ## Objective
 
-Our goal is to get people interested in planets and astronomy by giving them a fun and interactive way to explore how our solar system works. Whether someone is just starting to learn about planets or already knows a lot about them, our simulation gives them a way to see planetary movements for themselves and better understand how planets orbit the Sun.
+Our goal is to encourage interest in astronomy and planetary science by providing an interactive way to explore our solar system. Whether users are beginners or already familiar with astronomy, the simulation allows them to observe planetary movements, experiment with different settings, and develop a better understanding of how planets orbit the Sun and how gravity influences their motion.
 
 ## Repository
 
 **GitHub:** [Planetary Orbit Simulation](https://github.com/Dave051007/Planetary_Orbit_Simulation)
 
-**Developers:** [Dave051007](https://github.com/Dave051007) / 
+**Developers:** [Dave051007](https://github.com/Dave051007) / [Leo](https://github.com/Lewl07)
+
+## Team Member Contributions
+
+### Dave
+
+- **Animation Control** – Implemented the animation logic, including the Start, Pause, Resume, and Reset functionalities.
+- **Simulation Speed** – Developed the functionality for adjusting the animation speed.
+- **Custom Planet Management** – Implemented the functionality to add and remove custom planets from the simulation.
+- **Physics Implementation** – Developed the physics calculations using mathematical formulas, including gravitational acceleration, initial velocity, and planetary motion.
+- **Data Model** – Created the `SolarSystem`, `Planet`, and `Sun` classes to represent and manage the main components of the simulation.
+- **Graph Implementation** – Developed the graphs displaying planetary data, including retrieving the necessary data and implementing the moving vertical marker to track the planets' progress throughout their orbits.
+
+### Leo
+
+- **Orbital Paths** – Implemented the visualization of planetary orbital paths.
+- **Planet Visibility Controls** – Developed the checkboxes that allow users to show or hide individual planets.
+- **Planetary Trails** – Implemented the functionality to display planetary movement trails.
+- **Planet Names and Labels** – Developed the functionality to show or hide planet names.
+- **Zoom and Panning** – Implemented zooming, panning, and click-and-drag controls to navigate around the simulation.
+- **Testing** – Performed testing to identify issues and verify the functionality of the application.
+- **Application Design** – Designed the application's interface and styling using CSS.
+- **Planet Images** – Integrated images to visually represent the planets and improve the overall appearance of the simulation.
